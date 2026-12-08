@@ -15,9 +15,13 @@ public class QuantityPolicy {
     public static final int MIN_QUANTITY = 1;
     public static final int MAX_QUANTITY = 10;
 
-    /** Correct rule: 1 <= quantity <= 10. */
+    /**
+     * !!! DELIBERATELY DEFECTIVE VERSION - DEF-001 (failure demonstration branch only) !!!
+     * Requirement CART-05 is 1 <= quantity <= 10, but this uses "<" instead of "<=",
+     * so the valid upper boundary 10 is rejected (off-by-one boundary defect).
+     */
     public boolean isValid(int quantity) {
-        return quantity >= MIN_QUANTITY && quantity <= MAX_QUANTITY;
+        return quantity >= MIN_QUANTITY && quantity < MAX_QUANTITY;
     }
 
     /**
