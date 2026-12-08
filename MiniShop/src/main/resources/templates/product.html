@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${product.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container page">
+    <a href="/" class="back-link" data-cy="back-to-catalog">&larr; Back to catalog</a>
+    <div class="product-detail" data-cy="product-detail" th:attr="data-product-id=${product.id}">
+        <div class="detail-image"><img th:src="${product.imageUrl}" th:alt="${product.name}"></div>
+        <div>
+            <span class="tag" th:text="${product.category}">Category</span>
+            <h1 data-cy="product-title" th:text="${product.name}">Name</h1>
+            <p class="lead" th:text="${product.description}">Description</p>
+            <p class="price big" data-cy="product-detail-price"
+               th:text="'$' + ${#numbers.formatDecimal(product.price, 1, 'COMMA', 2, 'POINT')}">$0.00</p>
+            <div class="add-row">
+                <label for="qty">Quantity</label>
+                <input id="qty" type="number" value="1" min="1" max="10" step="1" data-cy="product-qty">
+                <button type="button" class="btn js-add-detail" data-cy="add-to-cart"
+                        th:attr="data-product-id=${product.id}">Add to cart</button>
+            </div>
+            <p class="muted small">You can buy between 1 and 10 units of each product.</p>
+            <div class="alert alert-error" data-cy="cart-error" role="alert" hidden></div>
+        </div>
+    </div>
+    <div class="toast" id="toast" data-cy="toast" role="status" aria-live="polite" hidden></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

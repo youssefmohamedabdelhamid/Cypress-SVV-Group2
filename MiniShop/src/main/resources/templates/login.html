@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Log in')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container page narrow">
+    <div class="panel">
+        <h1>Welcome back</h1>
+        <p class="muted">New to MiniShop? <a href="/register" data-cy="link-register">Create an account</a></p>
+        <div th:if="${success}" class="alert alert-success" role="status" data-cy="flash-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" role="alert" data-cy="login-error" th:text="${error}"></div>
+        <form method="post" action="/login" th:object="${form}" novalidate data-cy="login-form">
+            <div class="field" th:classappend="${errors.containsKey('email')} ? 'invalid'">
+                <label for="email">Email</label>
+                <input id="email" type="email" th:field="*{email}" autocomplete="username" data-cy="login-email">
+                <small class="error" th:if="${errors.containsKey('email')}" th:text="${errors.get('email')}"
+                       data-cy="error-email"></small>
+            </div>
+            <div class="field" th:classappend="${errors.containsKey('password')} ? 'invalid'">
+                <label for="password">Password</label>
+                <input id="password" type="password" th:field="*{password}" autocomplete="current-password"
+                       data-cy="login-password">
+                <small class="error" th:if="${errors.containsKey('password')}" th:text="${errors.get('password')}"
+                       data-cy="error-password"></small>
+            </div>
+            <button type="submit" class="btn btn-block" data-cy="login-submit">Log in</button>
+        </form>
+        <p class="hint">Demo account: <code>demo@minishop.test</code> / <code>Demo@1234</code></p>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

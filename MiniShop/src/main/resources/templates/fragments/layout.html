@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | MiniShop'">MiniShop</title>
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header th:fragment="header" class="site-header">
+    <div class="container header-inner">
+        <a href="/" class="brand" data-cy="nav-home">
+            <img src="/img/logo.svg" alt="" width="32" height="32">
+            <span>Mini<strong>Shop</strong></span>
+        </a>
+        <nav class="nav">
+            <a href="/" data-cy="nav-catalog">Catalog</a>
+            <a href="/cart" class="cart-link" data-cy="nav-cart">
+                Cart <span class="badge" data-cy="cart-count" th:text="${cartCount}">0</span>
+            </a>
+            <th:block th:if="${currentUser == null}">
+                <a href="/login" data-cy="nav-login">Log in</a>
+                <a href="/register" class="btn btn-small" data-cy="nav-register">Sign up</a>
+            </th:block>
+            <th:block th:if="${currentUser != null}">
+                <span class="user-chip" data-cy="nav-user" th:text="${currentUser.name}">User</span>
+                <form action="/logout" method="post" class="inline">
+                    <button type="submit" class="btn btn-small btn-ghost" data-cy="nav-logout">Log out</button>
+                </form>
+            </th:block>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="flash" class="container">
+    <div th:if="${success}" class="alert alert-success" role="status" data-cy="flash-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-error" role="alert" data-cy="flash-error" th:text="${error}"></div>
+</div>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">
+        <span>MiniShop &middot; System under test for the SVV Cypress project (Group 2)</span>
+        <span class="muted">Simulated store &mdash; no real payments are processed.</span>
+    </div>
+</footer>
+
+</body>
+</html>

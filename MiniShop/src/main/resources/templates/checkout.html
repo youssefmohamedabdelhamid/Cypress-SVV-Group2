@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Checkout')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container page">
+    <h1>Checkout</h1>
+    <div th:if="${!#maps.isEmpty(errors)}" class="alert alert-error" role="alert" data-cy="checkout-error">
+        Please correct the highlighted fields before placing your order.
+    </div>
+    <div class="checkout-layout">
+        <form method="post" action="/checkout" th:object="${form}" novalidate class="panel" data-cy="checkout-form">
+            <h2>Shipping details</h2>
+            <div class="field" th:classappend="${errors.containsKey('fullName')} ? 'invalid'">
+                <label for="fullName">Full name</label>
+                <input id="fullName" type="text" th:field="*{fullName}" data-cy="checkout-name">
+                <small class="error" th:if="${errors.containsKey('fullName')}" th:text="${errors.get('fullName')}" data-cy="error-fullName"></small>
+            </div>
+            <div class="field" th:classappend="${errors.containsKey('email')} ? 'invalid'">
+                <label for="email">Email</label>
+                <input id="email" type="email" th:field="*{email}" data-cy="checkout-email">
+                <small class="error" th:if="${errors.containsKey('email')}" th:text="${errors.get('email')}" data-cy="error-email"></small>
+            </div>
+            <div class="field" th:classappend="${errors.containsKey('address')} ? 'invalid'">
+                <label for="address">Street address</label>
+                <input id="address" type="text" th:field="*{address}" data-cy="checkout-address">
+                <small class="error" th:if="${errors.containsKey('address')}" th:text="${errors.get('address')}" data-cy="error-address"></small>
+            </div>
+            <div class="field-row">
+                <div class="field" th:classappend="${errors.containsKey('city')} ? 'invalid'">
+                    <label for="city">City</label>
+                    <input id="city" type="text" th:field="*{city}" data-cy="checkout-city">
+                    <small class="error" th:if="${errors.containsKey('city')}" th:text="${errors.get('city')}" data-cy="error-city"></small>
+                </div>
+                <div class="field" th:classappend="${errors.containsKey('postalCode')} ? 'invalid'">
+                    <label for="postalCode">Postal code</label>
+                    <input id="postalCode" type="text" th:field="*{postalCode}" data-cy="checkout-postal">
+                    <small class="error" th:if="${errors.containsKey('postalCode')}" th:text="${errors.get('postalCode')}" data-cy="error-postalCode"></small>
+                </div>
+            </div>
+            <div class="field" th:classappend="${errors.containsKey('phone')} ? 'invalid'">
+                <label for="phone">Phone</label>
+                <input id="phone" type="tel" th:field="*{phone}" data-cy="checkout-phone">
+                <small class="error" th:if="${errors.containsKey('phone')}" th:text="${errors.get('phone')}" data-cy="error-phone"></small>
+            </div>
+            <p class="muted small">Payment: simulated. No card details are collected and no money is charged.</p>
+            <button type="submit" class="btn btn-block" data-cy="place-order">Place order</button>
+        </form>
+
+        <aside class="panel summary" data-cy="order-summary">
+            <h2>Order summary</h2>
+            <ul class="summary-lines">
+                <li th:each="l : ${cart.items}" data-cy="summary-line">
+                    <span><span th:text="${l.name}">Item</span> &times; <span th:text="${l.quantity}">1</span></span>
+                    <span th:text="'$' + ${#numbers.formatDecimal(l.lineTotal, 1, 'COMMA', 2, 'POINT')}">$0.00</span>
+                </li>
+            </ul>
+            <dl class="totals">
+                <dt>Subtotal</dt>
+                <dd data-cy="summary-subtotal" th:text="'$' + ${#numbers.formatDecimal(cart.subtotal, 1, 'COMMA', 2, 'POINT')}">$0.00</dd>
+                <th:block th:if="${cart.discountCode != null}">
+                    <dt>Discount (<span th:text="${cart.discountCode}">SAVE10</span>)</dt>
+                    <dd data-cy="summary-discount" th:text="'-$' + ${#numbers.formatDecimal(cart.discount, 1, 'COMMA', 2, 'POINT')}">-$0.00</dd>
+                </th:block>
+                <dt class="total">Total</dt>
+                <dd class="total" data-cy="summary-total" th:text="'$' + ${#numbers.formatDecimal(cart.total, 1, 'COMMA', 2, 'POINT')}">$0.00</dd>
+            </dl>
+            <a href="/cart" class="link" data-cy="back-to-cart">&larr; Edit cart</a>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

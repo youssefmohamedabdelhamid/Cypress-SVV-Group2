@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create account')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container page narrow">
+    <div class="panel">
+        <h1>Create your account</h1>
+        <p class="muted">Already registered? <a href="/login" data-cy="link-login">Log in</a></p>
+        <div th:if="${!#maps.isEmpty(errors)}" class="alert alert-error" role="alert" data-cy="form-error">
+            Please correct the highlighted fields.
+        </div>
+        <form method="post" action="/register" th:object="${form}" novalidate data-cy="register-form">
+            <div class="field" th:classappend="${errors.containsKey('name')} ? 'invalid'">
+                <label for="name">Full name</label>
+                <input id="name" type="text" th:field="*{name}" autocomplete="name" data-cy="register-name">
+                <small class="error" th:if="${errors.containsKey('name')}" th:text="${errors.get('name')}"
+                       data-cy="error-name"></small>
+            </div>
+            <div class="field" th:classappend="${errors.containsKey('email')} ? 'invalid'">
+                <label for="email">Email</label>
+                <input id="email" type="email" th:field="*{email}" autocomplete="email" data-cy="register-email">
+                <small class="error" th:if="${errors.containsKey('email')}" th:text="${errors.get('email')}"
+                       data-cy="error-email"></small>
+            </div>
+            <div class="field" th:classappend="${errors.containsKey('password')} ? 'invalid'">
+                <label for="password">Password <span class="muted small">(8&ndash;20 characters)</span></label>
+                <input id="password" type="password" th:field="*{password}" autocomplete="new-password"
+                       data-cy="register-password">
+                <small class="error" th:if="${errors.containsKey('password')}" th:text="${errors.get('password')}"
+                       data-cy="error-password"></small>
+            </div>
+            <div class="field" th:classappend="${errors.containsKey('confirmPassword')} ? 'invalid'">
+                <label for="confirmPassword">Confirm password</label>
+                <input id="confirmPassword" type="password" th:field="*{confirmPassword}" autocomplete="new-password"
+                       data-cy="register-confirm">
+                <small class="error" th:if="${errors.containsKey('confirmPassword')}"
+                       th:text="${errors.get('confirmPassword')}" data-cy="error-confirmPassword"></small>
+            </div>
+            <button type="submit" class="btn btn-block" data-cy="register-submit">Create account</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

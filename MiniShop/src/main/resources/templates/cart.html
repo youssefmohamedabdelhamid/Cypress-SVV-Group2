@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Your cart')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container page">
+    <h1>Your cart</h1>
+    <div th:if="${error}" class="alert alert-error" role="alert" data-cy="flash-error" th:text="${error}"></div>
+    <div class="alert" data-cy="cart-message" role="status" hidden></div>
+
+    <p class="muted" data-cy="cart-loading">Loading your cart...</p>
+
+    <div class="empty-state" data-cy="empty-cart" hidden>
+        <h2>Your cart is empty</h2>
+        <p>Browse the catalog and add some products.</p>
+        <a href="/" class="btn" data-cy="continue-shopping">Continue shopping</a>
+    </div>
+
+    <div class="cart-layout" data-cy="cart-content" hidden>
+        <table class="cart-table" data-cy="cart-table">
+            <thead>
+            <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+            </thead>
+            <tbody data-cy="cart-rows"></tbody>
+        </table>
+
+        <aside class="summary panel" data-cy="cart-summary">
+            <h2>Order summary</h2>
+            <form class="discount-form" data-cy="discount-form">
+                <label for="discount-code">Discount code</label>
+                <div class="inline-input">
+                    <input id="discount-code" type="text" placeholder="e.g. SAVE10" data-cy="discount-input">
+                    <button type="submit" class="btn btn-small" data-cy="apply-discount">Apply</button>
+                </div>
+            </form>
+            <dl class="totals">
+                <dt>Subtotal</dt><dd data-cy="cart-subtotal">$0.00</dd>
+                <dt class="discount-row" hidden>Discount (<span data-cy="applied-code"></span>)
+                    <button type="button" class="link-button" data-cy="remove-discount">remove</button></dt>
+                <dd class="discount-row" data-cy="cart-discount" hidden>-$0.00</dd>
+                <dt class="total">Total</dt><dd class="total" data-cy="cart-total">$0.00</dd>
+            </dl>
+            <a href="/checkout" class="btn btn-block" data-cy="checkout-button">Proceed to checkout</a>
+        </aside>
+    </div>
+    <!-- Shown even for an empty cart so the "empty cart checkout" rule can be exercised -->
+    <p class="muted small empty-checkout-hint" data-cy="empty-checkout-hint" hidden>
+        <a href="/checkout" data-cy="checkout-link-empty">Go to checkout</a> (requires at least one product)
+    </p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="/js/app.js"></script>
+<script src="/js/cart.js"></script>
+</body>
+</html>

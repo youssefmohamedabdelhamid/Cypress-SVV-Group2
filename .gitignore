@@ -1,0 +1,26 @@
+# Build output
+MiniShop/target/
+*.class
+
+# Node / Cypress
+MiniShop/node_modules/
+MiniShop/cypress/screenshots/
+MiniShop/cypress/videos/
+MiniShop/cypress/reports/
+MiniShop/cypress/downloads/
+
+# IDE
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+*.iml
+.vscode/
+
+# OS / Office temp files
+Thumbs.db
+.DS_Store
+~$*
+*.tmp
+
+# Logs
+*.log

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Catalog')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <section class="hero">
+        <div class="container">
+            <h1>Everyday tech, books &amp; essentials</h1>
+            <p>Spend $100 or more and use code <strong>SAVE10</strong> for 10% off.</p>
+        </div>
+    </section>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="container">
+        <form class="toolbar" method="get" action="/" data-cy="search-form">
+            <input type="search" name="q" th:value="${q}" placeholder="Search products by name..."
+                   aria-label="Search products" data-cy="search-input">
+            <select name="category" aria-label="Category" data-cy="category-filter">
+                <option value="All" th:selected="${category == 'All'}">All categories</option>
+                <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"
+                        th:selected="${c == category}"></option>
+            </select>
+            <button type="submit" class="btn" data-cy="search-button">Search</button>
+            <a href="/" class="btn btn-ghost" data-cy="clear-filters">Clear</a>
+        </form>
+
+        <p class="muted result-count" data-cy="result-count"
+           th:text="${#lists.size(products)} + (${#lists.size(products) == 1} ? ' product' : ' products')">0 products</p>
+
+        <div th:if="${#lists.isEmpty(products)}" class="empty-state" data-cy="no-results">
+            <h2>No products found</h2>
+            <p>No products match your search. Try a different name or category.</p>
+        </div>
+
+        <div class="grid" data-cy="product-grid">
+            <article class="card" th:each="p : ${products}" data-cy="product-card" th:attr="data-product-id=${p.id}">
+                <a th:href="@{/products/{id}(id=${p.id})}" class="card-image" data-cy="product-link">
+                    <img th:src="${p.imageUrl}" th:alt="${p.name}" loading="lazy">
+                </a>
+                <div class="card-body">
+                    <span class="tag" data-cy="product-category" th:text="${p.category}">Category</span>
+                    <h3 data-cy="product-name" th:text="${p.name}">Name</h3>
+                    <p class="muted desc" data-cy="product-description" th:text="${p.description}">Description</p>
+                    <div class="card-footer">
+                        <span class="price" data-cy="product-price"
+                              th:text="'$' + ${#numbers.formatDecimal(p.price, 1, 'COMMA', 2, 'POINT')}">$0.00</span>
+                        <button type="button" class="btn btn-small js-add" data-cy="add-to-cart"
+                                th:attr="data-product-id=${p.id}">Add to cart</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+    <div class="toast" id="toast" data-cy="toast" role="status" aria-live="polite" hidden></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="/js/app.js"></script>
+</body>
+</html>
