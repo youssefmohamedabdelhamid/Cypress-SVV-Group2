@@ -1,0 +1,143 @@
+{
+  "generatedFrom": "C:\\Users\\asus\\Cypress_SVV_Project\\Testing\\Test_Reports\\run3_defect_branch\\html-report\\index.json",
+  "start": "2026-12-08T00:43:48.028Z",
+  "end": "2026-12-08T00:45:15.632Z",
+  "durationSeconds": 87.6,
+  "totals": {
+    "total": 89,
+    "passed": 87,
+    "failed": 2,
+    "skipped": 0,
+    "passRate": "97.8%"
+  },
+  "byModule": {
+    "A. Registration": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    "B. Login & session": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "C. Product catalog": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "D. Shopping cart": {
+      "total": 15,
+      "passed": 14,
+      "failed": 1,
+      "skipped": 0
+    },
+    "E. Discount": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "F. Checkout": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Cart/checkout states": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "REST API": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "End-to-end journeys": {
+      "total": 5,
+      "passed": 4,
+      "failed": 1,
+      "skipped": 0
+    }
+  },
+  "byTechnique": {
+    "Functional - positive": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Functional - negative": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Equivalence Partitioning": {
+      "total": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Boundary Value Analysis": {
+      "total": 18,
+      "passed": 16,
+      "failed": 2,
+      "skipped": 0
+    },
+    "Network (cy.intercept)": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Decision Table": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Regression": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "State Transition": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "API testing (cy.request)": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "End-to-end journey": {
+      "total": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0
+    }
+  },
+  "failures": [
+    {
+      "spec": "04-cart-bva",
+      "title": "TC-CART-BVA-Q5 [BVA] quantity 10 is accepted - max: the upper boundary itself (detects '< 10' off-by-one defects)",
+      "message": "AssertionError: Timed out retrying after 6000ms: expected '<div.alert.alert-error>' to have attribute 'data-type' with the value 'success', but the value was 'error'"
+    },
+    {
+      "spec": "09-e2e-journeys",
+      "title": "TC-E2E-02 [E2E][BVA] returning customer buys the maximum quantity (10) of one product",
+      "message": "AssertionError: Timed out retrying after 6000ms: expected '<span.badge>' to have text '10', but the text was '0'"
+    }
+  ]
+}

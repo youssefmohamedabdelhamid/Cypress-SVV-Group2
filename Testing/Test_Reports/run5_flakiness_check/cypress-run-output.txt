@@ -1,0 +1,445 @@
+
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.5.0                                                                         │
+  │ Browser:        Chrome 158 (headless)                                                          │
+  │ Node Version:   v24.18.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          9 found (01-registration.cy.js, 02-login.cy.js, 03-catalog.cy.js, 04-cart-bva. │
+  │                 cy.js, 05-discount-decision-table.cy.js, 06-checkout.cy.js, 07-state-transitio │
+  │                 n.cy.js, 08-api.cy.js, 09-e2e-journeys.cy.js)                                  │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Remove output folder C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  01-registration.cy.js                                                           (1 of 9)
+
+
+  Registration
+    √ TC-REG-01 [Positive] registers a new customer and redirects to login with a success message
+    √ TC-REG-02 [Negative] rejects a duplicate e-mail address
+    √ TC-REG-03 [Negative] treats e-mail addresses case-insensitively when checking duplicates
+    √ TC-REG-04 [Negative] shows a required-field message for every empty field
+    √ TC-REG-05 [Negative] rejects a password confirmation that does not match
+    √ TC-REG-06 [EP] rejects a name shorter than 2 characters (invalid partition of name length)
+    √ TC-REG-EMAIL EP-E1 [EP] rejects "plainaddress" (Missing @ and domain)
+    √ TC-REG-EMAIL EP-E2 [EP] rejects "user@domain" (Domain without top-level domain)
+    √ TC-REG-EMAIL EP-E3 [EP] rejects "user@@example.com" (More than one @ character)
+    √ TC-REG-PWD EP-P1 [EP] password of 6 chars - Invalid: fewer than 8 characters
+    √ TC-REG-PWD EP-P2 [EP] password of 12 chars - Valid: 8 to 20 characters
+    √ TC-REG-PWD EP-P3 [EP] password of 22 chars - Invalid: more than 20 characters
+    √ TC-REG-PWD BVA-P1 [BVA] password length 7 is rejected (min - 1: last invalid value below the range)
+    √ TC-REG-PWD BVA-P2 [BVA] password length 8 is accepted (min: first valid value)
+    √ TC-REG-PWD BVA-P3 [BVA] password length 9 is accepted (min + 1: just inside the lower boundary)
+    √ TC-REG-PWD BVA-P4 [BVA] password length 19 is accepted (max - 1: just inside the upper boundary)
+    √ TC-REG-PWD BVA-P5 [BVA] password length 20 is accepted (max: last valid value)
+    √ TC-REG-PWD BVA-P6 [BVA] password length 21 is rejected (max + 1: first invalid value above the range)
+
+
+  18 passing (14s)
+
+[mochawesome] Report JSON saved to C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\.jsons\mochawesome.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        18                                                                               │
+  │ Passing:      18                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     14 seconds                                                                       │
+  │ Spec Ran:     01-registration.cy.js                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\videos\01-registration.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  02-login.cy.js                                                                  (2 of 9)
+
+
+  Login and session
+    √ TC-LOG-01 [Positive] logs in with valid credentials and shows the user in the header
+    √ TC-LOG-02 [Negative] rejects a wrong password with a generic message
+    √ TC-LOG-03 [Negative] rejects an e-mail address that is not registered
+    √ TC-LOG-04 [Negative] validates empty e-mail and password fields
+    √ TC-LOG-05 [Positive] keeps the user logged in across pages and reloads (session)
+    √ TC-LOG-06 [Positive] logs out and ends the session
+
+
+  6 passing (3s)
+
+[mochawesome] Report JSON saved to C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\.jsons\mochawesome_001.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     02-login.cy.js                                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\videos\02-login.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  03-catalog.cy.js                                                                (3 of 9)
+
+
+  Product catalog
+    √ TC-CAT-01 [Positive] lists every seeded product with image, name, description and price
+    √ TC-CAT-02 [Positive] searches by product name, case-insensitively
+    √ TC-CAT-03 [Positive] matches partial names ("desk" finds the lamp and the organizer)
+    √ TC-CAT-04 [EP] filters by every category and shows only products of that category
+    √ TC-CAT-05 [Positive] combines search text and category filter
+    √ TC-CAT-06 [Negative] shows a clear message when no product matches
+    √ TC-CAT-07 [Positive] opens a product detail page from the catalog
+    √ TC-CAT-08 [Network] "Add to cart" calls the cart API and updates the badge (cy.intercept spy)
+
+
+  8 passing (4s)
+
+[mochawesome] Report JSON saved to C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\.jsons\mochawesome_002.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        8                                                                                │
+  │ Passing:      8                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     4 seconds                                                                        │
+  │ Spec Ran:     03-catalog.cy.js                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\videos\03-catalog.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  04-cart-bva.cy.js                                                               (4 of 9)
+
+
+  Shopping cart
+    Quantity boundaries (BVA)
+      √ TC-CART-BVA-Q1 [BVA] quantity 0 is rejected - min - 1: just below the lower boundary, must be rejected
+      √ TC-CART-BVA-Q2 [BVA] quantity 1 is accepted - min: the lower boundary itself
+      √ TC-CART-BVA-Q3 [BVA] quantity 2 is accepted - min + 1: just inside the lower boundary
+      √ TC-CART-BVA-Q4 [BVA] quantity 9 is accepted - max - 1: just inside the upper boundary
+      √ TC-CART-BVA-Q5 [BVA] quantity 10 is accepted - max: the upper boundary itself (detects '< 10' off-by-one defects)
+      √ TC-CART-BVA-Q6 [BVA] quantity 11 is rejected - max + 1: just above the upper boundary, must be rejected
+      √ TC-CART-08 [EP] rejects a negative quantity (-1)
+      √ TC-CART-09 [EP] rejects a decimal quantity (2.5)
+      √ TC-CART-10 [EP] rejects an empty quantity
+    Cart operations
+      √ TC-CART-11 [Positive] adds a product with a chosen quantity from the product page
+      √ TC-CART-12 [Positive] adding the same product again increases its quantity
+      √ TC-CART-13 [BVA] rejects adding units that would push a line above 10
+      √ TC-CART-14 [Positive] removes a product from the cart
+      √ TC-CART-15 [Positive] calculates line subtotals and the cart total
+      √ TC-CART-16 [Negative] shows the empty-cart state when the cart has no products
+
+
+  15 passing (6s)
+
+[mochawesome] Report JSON saved to C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\.jsons\mochawesome_003.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        15                                                                               │
+  │ Passing:      15                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     04-cart-bva.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\videos\04-cart-bva.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  05-discount-decision-table.cy.js                                                (5 of 9)
+
+
+  Discount code SAVE10
+    Decision table (C1 = valid code, C2 = subtotal >= $100)
+      √ TC-DISC-R1 [DT] C1=T, C2=T: "SAVE10" on $149.00 -> discount applied
+      √ TC-DISC-R2 [DT] C1=T, C2=F: "SAVE10" on $50.00 -> rejected
+      √ TC-DISC-R3 [DT] C1=F, C2=T: "SAVE20" on $149.00 -> rejected
+      √ TC-DISC-R4 [DT] C1=F, C2=F: "SAVE20" on $50.00 -> rejected
+    Minimum subtotal boundary (BVA)
+      √ TC-DISC-BVA-D1 [BVA] subtotal $99.99 -> rejected (min - 0.01: one cent below the threshold)
+      √ TC-DISC-BVA-D2 [BVA] subtotal $100.00 -> accepted (min: exactly on the threshold (>= must accept it))
+      √ TC-DISC-BVA-D3 [BVA] subtotal $100.01 -> accepted (min + 0.01: one cent above the threshold)
+    Business rules
+      √ TC-DISC-08 [Negative] prevents applying SAVE10 twice (discount is not doubled)
+      √ TC-DISC-09 [EP] accepts the code regardless of case and surrounding spaces ("  save10 ")
+      √ TC-DISC-10 [Negative] asks for a code when the field is empty
+      √ TC-DISC-11 [Positive] rounds the discount to cents correctly (4 x $33.33)
+      √ TC-DISC-12 [Regression] removes SAVE10 automatically when the subtotal drops below $100
+
+
+  12 passing (6s)
+
+[mochawesome] Report JSON saved to C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\.jsons\mochawesome_004.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        12                                                                               │
+  │ Passing:      12                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     05-discount-decision-table.cy.js                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\videos\05-discount-decision-table.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  06-checkout.cy.js                                                               (6 of 9)
+
+
+  Checkout
+    √ TC-CHK-01 [Positive] shows the order summary with lines and totals
+    √ TC-CHK-02 [Negative] validates all required fields
+    √ TC-CHK-03 CHK-INV-1 [EP] rejects invalid email "omar.hassan@" and keeps the other values
+    √ TC-CHK-03 CHK-INV-2 [EP] rejects invalid postalCode "12AB5" and keeps the other values
+    √ TC-CHK-03 CHK-INV-3 [EP] rejects invalid phone "12345" and keeps the other values
+    √ TC-CHK-03 CHK-INV-4 [EP] rejects invalid address "abc" and keeps the other values
+    √ TC-CHK-04 [Positive] completes a simulated purchase and shows an order confirmation
+    √ TC-CHK-05 [Positive] clears the cart after a successful checkout
+    √ TC-CHK-06 [Positive] pre-fills name and e-mail for a logged-in customer
+    √ TC-CHK-07 [Positive] carries the SAVE10 discount into the order
+
+
+  10 passing (11s)
+
+[mochawesome] Report JSON saved to C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\.jsons\mochawesome_005.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      10                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     10 seconds                                                                       │
+  │ Spec Ran:     06-checkout.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\videos\06-checkout.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  07-state-transition.cy.js                                                       (7 of 9)
+
+
+  Cart & checkout state transitions
+    Valid transitions
+      √ TC-ST-01 [ST] S0 -> S1 -> S2 -> S3 -> S4 -> S0 (complete path incl. validation error)
+      √ TC-ST-02 [ST] S1 -> S0 when the last product is removed
+      √ TC-ST-03 [ST] S2 -> S1 -> S2 (edit the cart from checkout, summary is updated)
+      √ TC-ST-04 [ST] S2 -> S4 directly with valid data
+    Invalid transitions (must be blocked)
+      √ TC-ST-05 [ST] S0 -> S2 is blocked: an empty cart cannot open checkout
+      √ TC-ST-06 [ST] S0 -> S4 is blocked: posting an order with an empty cart creates no order
+      √ TC-ST-07 [ST] S4 -> S2 is blocked: after confirmation the checkout cannot be re-submitted
+
+
+  7 passing (6s)
+
+[mochawesome] Report JSON saved to C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\.jsons\mochawesome_006.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        7                                                                                │
+  │ Passing:      7                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     07-state-transition.cy.js                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\videos\07-state-transition.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  08-api.cy.js                                                                    (8 of 9)
+
+
+  REST API (cy.request)
+    √ TC-API-01 GET /api/products returns all products with the expected structure
+    √ TC-API-02 GET /api/products filters by name and category
+    √ TC-API-03 GET /api/products/{id} returns 404 for an unknown product
+    √ TC-API-04 POST /api/auth/register creates an account (201) and rejects the duplicate (409)
+    √ TC-API-05 [BVA] POST /api/auth/register validates password length at 7 and 21 characters
+    √ TC-API-06 POST /api/auth/login returns 401 for wrong credentials
+    √ TC-API-07 [EP] cart API rejects non-numeric quantities and unknown products
+    √ TC-API-08 cart API calculates subtotal, discount and total
+
+
+  8 passing (1s)
+
+[mochawesome] Report JSON saved to C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\.jsons\mochawesome_007.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        8                                                                                │
+  │ Passing:      8                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     08-api.cy.js                                                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\videos\08-api.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  09-e2e-journeys.cy.js                                                           (9 of 9)
+
+
+  End-to-end user journeys
+    √ TC-E2E-01 [E2E] new customer: register -> log in -> search -> add -> SAVE10 -> checkout -> log out
+    √ TC-E2E-02 [E2E][BVA] returning customer buys the maximum quantity (10) of one product
+    √ TC-E2E-03 [Network] renders the cart from a stubbed API response (cy.intercept + fixture)
+    √ TC-E2E-04 [Network] shows a friendly error when the server fails (stubbed 500)
+    √ TC-E2E-05 [Network] monitors the quantity update request and response (cy.intercept spy)
+
+
+  5 passing (7s)
+
+[mochawesome] Report JSON saved to C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\.jsons\mochawesome_008.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     09-e2e-journeys.cy.js                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\videos\09-e2e-journeys.cy.js.mp4
+
+Start generate report process
+Read and merge jsons from "C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\.jsons"
+Copy media folder from "C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\videos" to "C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\videos"
+Enhance report
+Create HTML report
+HTML report successfully created!
+C:\Users\asus\Cypress_SVV_Project\MiniShop\cypress\reports\html\index.html
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  01-registration.cy.js                    00:14       18       18        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  02-login.cy.js                           00:02        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  03-catalog.cy.js                         00:04        8        8        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  04-cart-bva.cy.js                        00:06       15       15        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  05-discount-decision-table.cy.js         00:06       12       12        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  06-checkout.cy.js                        00:10       10       10        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  07-state-transition.cy.js                00:06        7        7        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  08-api.cy.js                             00:01        8        8        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  09-e2e-journeys.cy.js                    00:06        5        5        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:58       89       89        -        -        -  
+

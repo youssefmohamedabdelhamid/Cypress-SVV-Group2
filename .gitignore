@@ -24,3 +24,10 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Per-spec videos of the historical runs stay on disk only (repo size);
+# the regression run keeps its videos and Testing/Videos holds the two failure-demo clips.
+Testing/Test_Reports/run1_initial/html-report/videos/
+Testing/Test_Reports/run2_after_initial_fixes/html-report/videos/
+Testing/Test_Reports/run3_defect_branch/html-report/videos/
+tools/__pycache__/
