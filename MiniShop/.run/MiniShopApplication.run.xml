@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="1. MiniShop app (Spring Boot)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="edu.svv.minishop.MiniShopApplication" />
+    <module name="minishop" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
