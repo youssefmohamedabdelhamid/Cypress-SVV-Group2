@@ -109,10 +109,10 @@ This is a *proposed* split of topics for presenting and defending the work; it d
 
 | Member | Proposed focus |
 |---|---|
-| Baraa Ayman | Cypress overview, architecture, installation and project structure |
-| Fatma Khalil | Test design: EP and BVA (registration, cart quantity) |
-| Mostafa Waleed | Decision Table (SAVE10) and State Transition (cart/checkout) |
-| Youssef Mohamed | Failure demo, defect workflow, reports, statistics and conclusions |
+| Baraa Ayman | Cypress installation and configuration, Cypress architecture, shopping cart testing, BVA, failure demonstration |
+| Fatma Khalil | Registration and login, Equivalence Partitioning, what Cypress is, testing levels and types |
+| Mostafa Waleed | Product catalog, discount system, Decision Table testing, Cypress commands and assertions, strengths/limitations |
+| Youssef Mohamed | Checkout, State Transition testing, reporting and results, comparison with Selenium and Playwright |
 
 ## 12. Risks and mitigations
 | Risk | Mitigation |

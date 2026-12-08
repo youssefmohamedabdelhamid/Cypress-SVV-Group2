@@ -1,47 +1,50 @@
-# PROJECT_PROGRESS.md — SVV Cypress Project (Group 2)
+# PROJECT_PROGRESS.md - SVV Cypress Project (Group 2)
 
 Checkpoint log so work can resume after an interruption. Newest status at the top.
 
 ## Current task
-- Failure demonstration (defect branch) and regression run.
+- Final QA of the Word/PDF report, final commit, FINAL_PROJECT_SUMMARY.md.
 
 ## Completed (verified)
-1. Read the assignment PDF (12th Project: Learn & Demo a Testing Tool) — requirements captured in the final audit.
-2. Environment inspected: Java 21.0.9 (Oracle JDK, `C:\Program Files\Java\jdk-21`), IntelliJ IDEA 2025.3.3,
-   Node 24.18.0 / npm 11.16.0, Git 2.55, Chrome + Edge + Firefox, MS Office (Word/PowerPoint/Excel),
-   draw.io desktop, Python 3.14. Maven is not installed globally -> Maven Wrapper (Maven 3.9.11) is used.
-3. MiniShop (Spring Boot 4.1.3, Java 21, Thymeleaf, H2, JPA) built and running on http://localhost:8080.
-4. Cypress 16.5.0 + cypress-mochawesome-reporter 5.0.0 installed and configured (video, screenshots, HTML report).
-5. 89 Cypress tests in 9 specs written. Run 1: 82/89 passed — 7 genuine failures analysed (DEF-002, DEF-003,
-   TEST-ISSUE-01). Fixed; Run 2: 89/89 passed (60 s, Chrome headless).
-6. 17 JUnit 5 white-box unit tests (QuantityPolicy, DiscountService) pass.
+1. Assignment PDF read (12th Project: Learn & Demo a Testing Tool) - mapped in FINAL_PROJECT_SUMMARY.md.
+2. Environment: Java 21.0.9, IntelliJ IDEA 2025.3.3, Node 24.18.0 / npm 11.16.0, Git 2.55, Chrome/Edge/Firefox,
+   MS Office, draw.io desktop, Python 3.14. Maven via the Maven Wrapper (3.9.11).
+3. MiniShop (Spring Boot 4.1.3, Java 21, Thymeleaf, H2, JPA, BCrypt) - 6 modules, 34 requirements, REST API.
+4. Cypress 16.5.0 suite: 89 tests in 9 specs, fixtures, custom commands, cy.request, cy.intercept, mochawesome report.
+5. 17 JUnit tests (QuantityPolicy, DiscountService).
+6. Runs (all real, Chrome headless): run1 82/89 -> DEF-002, DEF-003, TEST-ISSUE-01 fixed; run2 89/89;
+   run3 defect branch 87/89 (DEF-001); run4 regression 89/89; run5 repeat 89/89; run6 reverse spec order 89/89;
+   run7 via run-tests.bat 89/89.
+7. Branch `demo/defect-quantity-boundary` (commit cd520f2) holds the injected defect; main is correct.
+8. Workbook (Testing/Test_Cases), test plan, execution/coverage summaries, defect report, screenshots, videos.
+9. 8 draw.io diagrams + PNG, 3 charts from real data (Diagrams/, Diagrams/charts/).
+10. Launch scripts (setup, start-app, open-cypress, run-tests, generate-report) + IntelliJ run configs (.run/).
+11. README (root + MiniShop), references, D2 demo script with a live-written test (verified passing), recording guide.
+12. D1 PowerPoint (32 slides, speaker notes, 4 speakers) - rendered and reviewed.
+13. D4 Word report + PDF via Word (TOC, page numbers, numbered figures/tables, Quick-Start Guide at the end).
+14. Discussion preparation document.
 
 ## Pending
-- Defect branch `demo/defect-quantity-boundary` (DEF-001, `quantity < 10`), failing run, fix, regression run.
-- Flakiness check (3 consecutive runs), statistics script, Excel workbook, test plan, RTM, defect report.
-- Diagrams (draw.io + PNG), PowerPoint, Word/PDF report + Quick-Start Guide, README, launch scripts,
-  demo script, discussion preparation, final audit, FINAL_PROJECT_SUMMARY.md.
+- Push to GitHub (needs the user's account) - steps in Deliverables/D3_Repository/GitHub_Publishing_Steps.md.
+- Narrated backup video (needs a person at the PC) - steps in Deliverables/D2_Live_Demo/Backup_Video_Recording_Guide.md.
 
 ## Problems encountered and solutions
 | # | Problem | Solution |
 |---|---------|----------|
-| P1 | No global Maven | Generated Maven Wrapper with IntelliJ's bundled Maven (`mvnw.cmd`). |
-| P2 | npm 11 blocks dependency install scripts (Cypress postinstall) | `npm approve-scripts cypress` -> `allowScripts` entry in package.json. |
-| P3 | Run 1: out-of-range quantities blocked by browser native validation, no app message (DEF-003) | `novalidate` on the cart quantity form; backend decides. |
-| P4 | Run 1: empty cart still showed the cart table/summary (DEF-002) | CSS `[hidden]{display:none !important}`. |
-| P5 | Run 1: Chrome drops a typed space in `type=email`, so "user name@example.com" never reached the server (TEST-ISSUE-01, test-design issue) | EP representative replaced by `user@@example.com`; lesson documented. |
-| P6 | URLs contained `;jsessionid=` | `server.servlet.session.tracking-modes=cookie`. |
+| P1 | No global Maven | Maven Wrapper (`mvnw.cmd`). |
+| P2 | npm 11 blocks dependency install scripts | `allowScripts` entry for cypress in package.json. |
+| P3 | DEF-003 browser native validation blocked invalid quantities | `novalidate` on the quantity form. |
+| P4 | DEF-002 empty cart showed the table | CSS `[hidden]{display:none !important}`. |
+| P5 | TEST-ISSUE-01 Chrome drops a space in type=email | EP representative `user@@example.com`. |
+| P6 | `;jsessionid=` in URLs | `server.servlet.session.tracking-modes=cookie`. |
+| P7 | Cypress failure screenshot names exceed the Windows path limit for git | Renamed to `<TC-ID>_failed.png`, mapping in FILES.md. |
+| P8 | `.bat` files not found when `NoDefaultCurrentDirectoryInExePath` is set | Scripts call `"%~dp0mvnw.cmd"` with an explicit path. |
+| P9 | Repo size | per-spec videos of runs 1-3 kept on disk only (.gitignore). |
 
 ## Important locations
-- Project root: `C:\Users\asus\Cypress_SVV_Project` (outside OneDrive on purpose: node_modules + OneDrive sync is slow/locks files).
-- App + tests: `MiniShop\` (pom.xml, package.json, cypress.config.js, cypress\e2e\*.cy.js).
-- Run 1 evidence: `Testing\Screenshots\run1_initial_failures\`, `Testing\Test_Reports\run1_initial\`.
-- Python venv for document generation: `C:\Users\asus\.svv-venv` (python-docx, python-pptx, openpyxl, matplotlib).
+- Project root: `C:\Users\asus\Cypress_SVV_Project` (outside OneDrive on purpose).
+- Generators: `tools\*.py` (venv `C:\Users\asus\.svv-venv`): build_workbook, build_markdown_reports, build_diagrams,
+  build_charts, build_presentation, build_report, export_report_pdf.
 
 ## Remaining blockers
-- GitHub push needs the user's GitHub account (gh CLI not installed). Everything is prepared locally.
-- Backup demo video: will try a genuine screen recording; otherwise a recording script is provided.
-
-## Exact next steps
-1. Commit current state on `main`; create `demo/defect-quantity-boundary` branch with `quantity < 10`.
-2. Run BVA spec + full suite on the defect build, save screenshots/report/video; switch back to main; regression run.
+- GitHub push and the narrated video need the user (see Pending).
