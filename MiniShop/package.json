@@ -10,7 +10,8 @@
     "test:bva": "cypress run --browser chrome --spec cypress/e2e/04-cart-bva.cy.js",
     "test:regression": "cypress run --browser chrome",
     "test:ci": "start-server-and-test \"mvnw.cmd spring-boot:run\" http://localhost:8080 \"cypress run --browser chrome\"",
-    "report:stats": "node scripts/summarize-results.js"
+    "report:stats": "node scripts/summarize-results.js",
+    "docs:screenshots": "cypress run --browser chrome --spec cypress/docs/app-tour.cy.js --reporter spec --config specPattern=cypress/docs/**/*.cy.js,video=false,trashAssetsBeforeRuns=false"
   },
   "devDependencies": {
     "cypress": "16.5.0",
