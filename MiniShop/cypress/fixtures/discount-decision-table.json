@@ -1,0 +1,17 @@
+{
+  "description": "Decision table for the SAVE10 discount. C1 = code is valid (SAVE10), C2 = subtotal >= $100.00.",
+  "rules": [
+    { "rule": "R1", "c1ValidCode": true, "c2MinSubtotal": true, "code": "SAVE10", "productKey": "headphones", "quantity": 1,
+      "subtotal": 149.00, "expectApplied": true, "discount": 14.90, "total": 134.10,
+      "message": "Discount code SAVE10 applied: 10% off your order." },
+    { "rule": "R2", "c1ValidCode": true, "c2MinSubtotal": false, "code": "SAVE10", "productKey": "wirelessMouse", "quantity": 2,
+      "subtotal": 50.00, "expectApplied": false, "discount": 0, "total": 50.00,
+      "message": "SAVE10 requires an order subtotal of at least $100.00." },
+    { "rule": "R3", "c1ValidCode": false, "c2MinSubtotal": true, "code": "SAVE20", "productKey": "headphones", "quantity": 1,
+      "subtotal": 149.00, "expectApplied": false, "discount": 0, "total": 149.00,
+      "message": "Invalid discount code." },
+    { "rule": "R4", "c1ValidCode": false, "c2MinSubtotal": false, "code": "SAVE20", "productKey": "wirelessMouse", "quantity": 2,
+      "subtotal": 50.00, "expectApplied": false, "discount": 0, "total": 50.00,
+      "message": "Invalid discount code." }
+  ]
+}

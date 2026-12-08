@@ -1,0 +1,23 @@
+{
+  "name": "minishop-cypress-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress end-to-end and API test suite for MiniShop (SVV course project, Group 2)",
+  "scripts": {
+    "cy:open": "cypress open --e2e --browser chrome",
+    "cy:run": "cypress run --browser chrome",
+    "cy:run:electron": "cypress run",
+    "test:bva": "cypress run --browser chrome --spec cypress/e2e/04-cart-bva.cy.js",
+    "test:regression": "cypress run --browser chrome",
+    "test:ci": "start-server-and-test \"mvnw.cmd spring-boot:run\" http://localhost:8080 \"cypress run --browser chrome\"",
+    "report:stats": "node scripts/summarize-results.js"
+  },
+  "devDependencies": {
+    "cypress": "16.5.0",
+    "cypress-mochawesome-reporter": "5.0.0",
+    "start-server-and-test": "3.0.13"
+  },
+  "allowScripts": {
+    "cypress@16.5.0": true
+  }
+}

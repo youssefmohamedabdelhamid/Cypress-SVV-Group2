@@ -1,0 +1,11 @@
+{
+  "description": "Boundary Value Analysis for the SAVE10 minimum subtotal ($100.00), using cents as the smallest step.",
+  "values": [
+    { "id": "BVA-D1", "subtotal": 99.99, "items": [ { "productKey": "speaker", "quantity": 1 } ], "expectApplied": false,
+      "discount": 0, "total": 99.99, "reason": "min - 0.01: one cent below the threshold" },
+    { "id": "BVA-D2", "subtotal": 100.00, "items": [ { "productKey": "keyboard", "quantity": 1 } ], "expectApplied": true,
+      "discount": 10.00, "total": 90.00, "reason": "min: exactly on the threshold (>= must accept it)" },
+    { "id": "BVA-D3", "subtotal": 100.01, "items": [ { "productKey": "yogaMat", "quantity": 1 }, { "productKey": "organizer", "quantity": 1 } ],
+      "expectApplied": true, "discount": 10.00, "total": 90.01, "reason": "min + 0.01: one cent above the threshold" }
+  ]
+}

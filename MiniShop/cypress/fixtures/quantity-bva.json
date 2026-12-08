@@ -1,0 +1,12 @@
+{
+  "description": "Boundary Value Analysis for cart quantity (CART-05: integer, 1 <= quantity <= 10). Unit price of the product under test: $25.00.",
+  "unitPrice": 25.00,
+  "values": [
+    { "id": "BVA-Q1", "quantity": 0, "valid": false, "reason": "min - 1: just below the lower boundary, must be rejected" },
+    { "id": "BVA-Q2", "quantity": 1, "valid": true, "reason": "min: the lower boundary itself" },
+    { "id": "BVA-Q3", "quantity": 2, "valid": true, "reason": "min + 1: just inside the lower boundary" },
+    { "id": "BVA-Q4", "quantity": 9, "valid": true, "reason": "max - 1: just inside the upper boundary" },
+    { "id": "BVA-Q5", "quantity": 10, "valid": true, "reason": "max: the upper boundary itself (detects '< 10' off-by-one defects)" },
+    { "id": "BVA-Q6", "quantity": 11, "valid": false, "reason": "max + 1: just above the upper boundary, must be rejected" }
+  ]
+}

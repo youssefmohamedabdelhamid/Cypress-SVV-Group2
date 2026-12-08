@@ -1,0 +1,4 @@
+{
+  "demo": { "name": "Demo Customer", "email": "demo@minishop.test", "password": "Demo@1234" },
+  "newCustomer": { "name": "Sara Ahmed", "email": "sara.ahmed@example.com", "password": "Sara@2025" }
+}

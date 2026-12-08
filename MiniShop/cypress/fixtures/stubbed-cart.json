@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "productId": 7, "name": "Software Testing Fundamentals", "imageUrl": "/img/products/book-testing.svg",
+      "unitPrice": 42.00, "quantity": 3, "lineTotal": 126.00 }
+  ],
+  "itemCount": 3,
+  "subtotal": 126.00,
+  "discountCode": "SAVE10",
+  "discount": 12.60,
+  "total": 113.40,
+  "message": null
+}

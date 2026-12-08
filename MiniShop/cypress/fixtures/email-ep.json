@@ -1,0 +1,8 @@
+{
+  "description": "Equivalence partitions for the e-mail format (REG-02). The valid partition is covered by TC-REG-01.",
+  "invalid": [
+    { "id": "EP-E1", "email": "plainaddress", "partition": "Missing @ and domain" },
+    { "id": "EP-E2", "email": "user@domain", "partition": "Domain without top-level domain" },
+    { "id": "EP-E3", "email": "user@@example.com", "partition": "More than one @ character" }
+  ]
+}

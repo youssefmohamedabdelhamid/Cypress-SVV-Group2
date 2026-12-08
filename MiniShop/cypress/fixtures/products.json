@@ -1,0 +1,12 @@
+{
+  "wirelessMouse": { "id": 1, "name": "Wireless Mouse", "price": 25.00, "category": "Electronics" },
+  "keyboard": { "id": 2, "name": "Mechanical Keyboard", "price": 100.00, "category": "Electronics" },
+  "speaker": { "id": 3, "name": "Bluetooth Speaker", "price": 99.99, "category": "Electronics" },
+  "headphones": { "id": 5, "name": "Noise-Cancelling Headphones", "price": 149.00, "category": "Electronics" },
+  "mug": { "id": 9, "name": "Ceramic Coffee Mug", "price": 12.50, "category": "Home" },
+  "lamp": { "id": 10, "name": "LED Desk Lamp", "price": 33.33, "category": "Home" },
+  "organizer": { "id": 11, "name": "Desk Organizer", "price": 50.01, "category": "Home" },
+  "yogaMat": { "id": 12, "name": "Yoga Mat", "price": 50.00, "category": "Sports" },
+  "totalCount": 14,
+  "categoryCounts": { "Books": 3, "Clothing": 1, "Electronics": 5, "Home": 3, "Sports": 2 }
+}
