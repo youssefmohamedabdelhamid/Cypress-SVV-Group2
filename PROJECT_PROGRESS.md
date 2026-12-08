@@ -15,7 +15,7 @@ Checkpoint log so work can resume after an interruption. Newest status at the to
 6. Runs (all real, Chrome headless): run1 82/89 -> DEF-002, DEF-003, TEST-ISSUE-01 fixed; run2 89/89;
    run3 defect branch 87/89 (DEF-001); run4 regression 89/89; run5 repeat 89/89; run6 reverse spec order 89/89;
    run7 via run-tests.bat 89/89.
-7. Branch `demo/defect-quantity-boundary` (commit cd520f2) holds the injected defect; main is correct.
+7. Branch `demo/defect-quantity-boundary` (single commit on top of main, rebased so the launch scripts exist there too) holds the injected defect; main is correct.
 8. Workbook (Testing/Test_Cases), test plan, execution/coverage summaries, defect report, screenshots, videos.
 9. 8 draw.io diagrams + PNG, 3 charts from real data (Diagrams/, Diagrams/charts/).
 10. Launch scripts (setup, start-app, open-cypress, run-tests, generate-report) + IntelliJ run configs (.run/).
