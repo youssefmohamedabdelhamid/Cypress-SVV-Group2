@@ -48,7 +48,7 @@ wall time including browser start-up was about 1 min 0 s for runs 2, 4 and 5 (se
 ## 2. Final result (run 4 - main, after the defect correction)
 
 - **Total {len(final)} | Passed {sum(v['state'] == 'passed' for v in final.values())} | Failed {sum(v['state'] == 'failed' for v in final.values())} | Skipped 0 | Pass rate 100.0%**
-- JUnit 5 white-box unit tests (`mvnw test`, main): **{ju_main[0]} run, {ju_main[1]} failed**.
+- JUnit 5 unit tests (`mvnw test`, main): **{ju_main[0]} run, {ju_main[1]} failed**.
 - Flakiness: the identical suite passed 89/89 in runs 2, 4 and 5, and again in run 6 with every spec executed
   separately in reverse order -> no flaky or order-dependent test observed.
 
@@ -130,9 +130,10 @@ sheet of `Testing/Test_Cases/MiniShop_Test_Case_Workbook.xlsx`.
 
 ## Source code coverage (NOT measured for Cypress)
 Statement/branch coverage of the Java code was **not instrumented** during the Cypress runs (it would need e.g. the
-JaCoCo agent attached to the running Spring Boot app), so **no code-coverage percentage is claimed**. Cypress is a
-black-box tool: the figures above are requirements, partition, boundary, rule and transition coverage.
-The 17 JUnit white-box tests cover `QuantityPolicy` and `DiscountService` branches by design, but their coverage
+JaCoCo agent attached to the running Spring Boot app), so **no code-coverage percentage is claimed**. Our Cypress
+suite is used black-box (the tool itself is not limited to black-box): the figures above are requirements, partition,
+boundary, rule and transition coverage - not source-code coverage. The 17 JUnit unit tests (JUnit is a framework, not
+a technique) target `QuantityPolicy` and `DiscountService` branches by design, but their coverage
 percentage was not measured either.
 """
 (ROOT / "Testing" / "Test_Reports" / "Test_Coverage_Summary.md").write_text(cov, encoding="utf-8")

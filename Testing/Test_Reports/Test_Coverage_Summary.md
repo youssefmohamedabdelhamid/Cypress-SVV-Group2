@@ -52,7 +52,8 @@ sheet of `Testing/Test_Cases/MiniShop_Test_Case_Workbook.xlsx`.
 
 ## Source code coverage (NOT measured for Cypress)
 Statement/branch coverage of the Java code was **not instrumented** during the Cypress runs (it would need e.g. the
-JaCoCo agent attached to the running Spring Boot app), so **no code-coverage percentage is claimed**. Cypress is a
-black-box tool: the figures above are requirements, partition, boundary, rule and transition coverage.
-The 17 JUnit white-box tests cover `QuantityPolicy` and `DiscountService` branches by design, but their coverage
+JaCoCo agent attached to the running Spring Boot app), so **no code-coverage percentage is claimed**. Our Cypress
+suite is used black-box (the tool itself is not limited to black-box): the figures above are requirements, partition,
+boundary, rule and transition coverage - not source-code coverage. The 17 JUnit unit tests (JUnit is a framework, not
+a technique) target `QuantityPolicy` and `DiscountService` branches by design, but their coverage
 percentage was not measured either.

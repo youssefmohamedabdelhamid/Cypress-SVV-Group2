@@ -2,11 +2,12 @@
 
 **Course:** Software Verification and Validation - *12th Project: Learn & Demo a Testing Tool*
 **Tool:** [Cypress](https://www.cypress.io/) 16.5.0 | **System under test:** MiniShop, a small Spring Boot web shop built for this project
+**Repository:** <https://github.com/youssefmohamedabdelhamid/Cypress-SVV-Group2> (branches `main` and `demo/defect-quantity-boundary`; the defect branch is never merged into `main`)
 
 ## 1. Overview
 MiniShop is a deterministic e-commerce web application (registration, login, catalog with search and filter,
 shopping cart, SAVE10 discount code and a simulated checkout). All business rules are implemented in the Java
-backend. A Cypress suite of **89 automated tests** verifies the 34 requirements using the four black-box techniques
+backend. A Cypress suite of **89 automated tests** verifies the 34 requirements using the four specification-based (black-box) techniques
 taught in the course: **Equivalence Partitioning, Boundary Value Analysis, Decision Table and State Transition**.
 
 The project also demonstrates the full defect workflow with a **real failing test**: an off-by-one defect
@@ -20,6 +21,20 @@ catches it, the root cause is fixed on `main` and the regression run passes agai
 | Run 4 - regression on `main` | 89 | 89 | 0 |
 
 Details: [Testing/Test_Reports/Test_Execution_Summary.md](Testing/Test_Reports/Test_Execution_Summary.md).
+
+**Student verification (10 December 2026).** Separately from the historical runs above, the team re-ran the key steps
+on 10 December 2026: interactive registration 18/18 passed; full suite 89/89 (60 s); BVA suite on the defect branch
+14/15 (1 failed, TC-CART-BVA-Q5, 13 s); retest on corrected `main` 15/15 (7 s); final regression 89/89 (57 s).
+Evidence and what was and was not saved: [Testing/Student_Verification_2026-12-10.md](Testing/Student_Verification_2026-12-10.md).
+
+No flaky test was *observed* in the repeated executions; this does not prove that flakiness is impossible.
+Requirements coverage (34/34 requirements traced and passing) is **not** source-code coverage, which was not measured.
+
+**About the testing approach.** Our Cypress suite is used mainly for black-box system-level E2E testing, but Cypress
+itself is not restricted to black-box testing (it can spy/stub application code and collect code coverage). JUnit is a
+testing *framework*, not a technique: the 17 JUnit tests are unit tests; a test is white-box only when its cases are
+derived from the code structure. Our E2E journeys are acceptance-*style* system tests written by the team - real
+acceptance testing is decided by users/customers.
 
 ## 2. Team (Group 2)
 | Name | Student ID |
@@ -42,10 +57,11 @@ Maven does **not** need to be installed: the project contains the Maven Wrapper 
 
 ## 4. Installation
 ```powershell
-git clone <your-repository-url> Cypress_SVV_Project
+git clone https://github.com/youssefmohamedabdelhamid/Cypress-SVV-Group2.git Cypress_SVV_Project
 cd Cypress_SVV_Project\MiniShop
 .\setup.bat
 ```
+All Cypress and npm commands must be run **inside the `MiniShop` folder** (not the project root).
 `setup.bat` builds the application (including the 17 JUnit tests), runs `npm ci` and verifies Cypress.
 Manual equivalent: `mvnw.cmd clean package`, `npm ci`, `npx cypress verify`.
 
@@ -68,10 +84,12 @@ Open <http://localhost:8080>. Stop with *Ctrl+C*. (Alternative: `mvnw.cmd spring
 ## 7. Installing Cypress
 Cypress and the reporter are dev dependencies in `MiniShop/package.json`, so `npm ci` installs them.
 npm 11 blocks dependency install scripts by default; `package.json` therefore allows Cypress's own
-post-install step (`"allowScripts": {"cypress@16.5.0": true}`). If the binary is missing run `npx cypress install`.
+post-install step (`"allowScripts": {"cypress@16.5.0": true}`). If Cypress reports that no version is installed or
+the 16.5.0 executable is missing, run inside `MiniShop`: `npx cypress install`, then `npx cypress verify`.
 
 ## 8. Running the tests
-The application must be running first (`start-app.bat` in a separate window).
+The application must be running first (`start-app.bat` in a separate window) and must stay running on
+`localhost:8080` for the whole run. Run these commands in a second window **inside `MiniShop`**.
 
 | Goal | Command |
 |---|---|
@@ -79,7 +97,11 @@ The application must be running first (`start-app.bat` in a separate window).
 | Whole suite, headless Chrome | `.\run-tests.bat` or `npm run cy:run` |
 | One spec, e.g. the BVA cart spec | `.\run-tests.bat cypress\e2e\04-cart-bva.cy.js` or `npm run test:bva` |
 | Start app + run suite + stop app in one command | `npm run test:ci` |
-| JUnit unit tests | `mvnw.cmd test` |
+| JUnit unit tests | `.\mvnw.cmd test` |
+
+`cypress run` exit code: by default 0 when all tests pass, otherwise the number of failed tests (1 for other errors);
+with `--posix-exit-codes` Cypress exits with 1 on test failures. Cypress Cloud (recording, parallelisation) is optional,
+has a free Starter tier and paid tiers, and was not used.
 
 ## 9. Reports
 After a run:
@@ -123,7 +145,10 @@ Cypress_SVV_Project/
 |   |-- cypress.config.js         Cypress configuration (reporter, video, baseUrl)
 |   |-- scripts/                  summarize-results.js (statistics)
 |   `-- *.bat                     setup, start-app, open-cypress, run-tests, generate-report
-|-- Testing/                      test plan, workbook, reports of runs 1-6, defects, screenshots, videos
+|-- Testing/                      test plan, workbook, reports of runs 1-7, defects, screenshots, videos,
+|                                 Student_Verification_2026-12-10.md
+|-- Verified_*_Reports/          saved reports of the students' 10 Dec 2026 verification runs
+|-- Verified_Failing_Screenshots/ failure screenshot of the 10 Dec defect-branch run
 |-- Diagrams/                     8 draw.io diagrams (.drawio editable + .png)
 |-- Deliverables/                 D1 presentation, D2 live demo, D3 repository, D4 report
 |-- Discussion_Preparation/       Q&A and speaking scripts
@@ -163,6 +188,9 @@ screenshots in `Testing/Screenshots/failure_demo_DEF-001/`, video in `Testing/Vi
 | Chrome not found by Cypress | Use Electron: `npm run cy:run:electron`. |
 | Tests fail after switching branches | The app still runs the old build: stop it and run `start-app.bat` again. |
 | Cypress verify times out on first run | Run `npx cypress verify` again (first start unpacks the binary). |
+| Cypress opens an empty project / offers to create `cypress.config.js`, `cypress/fixtures`, `cypress/support` | It was started in the wrong (parent) folder. Close it, `cd MiniShop`, run `npx cypress open` again. |
+| A full run shows 90 tests instead of 89 | You added the quick-start `first.cy.js` to `cypress/e2e`; delete it or keep it outside that folder. |
+| `.bat` scripts on macOS/Linux | They are Windows-only. Use `./mvnw spring-boot:run`, `npm ci`, `npx cypress open` / `npx cypress run` directly. |
 
 ## 16. References
 - Cypress documentation: <https://docs.cypress.io/>
@@ -177,7 +205,13 @@ screenshots in `Testing/Screenshots/failure_demo_DEF-001/`, video in `Testing/Vi
 
 Full list: [References/References.md](References/References.md).
 
-## 17. AI disclosure
+## 17. Demonstration-only limitations
+`POST /api/test/reset` and `GET /api/test/orders/count` exist only for test isolation. They are enabled by
+`minishop.test-support.enabled=true` in `application.properties` (`@ConditionalOnProperty`), together with the H2
+console. MiniShop is a local demonstration app with an in-memory database: run it only on `localhost`, and set the
+property to `false` (and disable the H2 console) for any non-test deployment.
+
+## 18. AI disclosure
 This project was produced with the help of an AI assistant (Claude, by Anthropic), which generated the MiniShop
 source code, the Cypress tests, the documentation generators and first drafts of the documents, and executed the
 builds and test runs on the team's Windows PC. All results, screenshots, reports and videos come from real

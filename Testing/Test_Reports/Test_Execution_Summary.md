@@ -21,7 +21,7 @@ wall time including browser start-up was about 1 min 0 s for runs 2, 4 and 5 (se
 ## 2. Final result (run 4 - main, after the defect correction)
 
 - **Total 89 | Passed 89 | Failed 0 | Skipped 0 | Pass rate 100.0%**
-- JUnit 5 white-box unit tests (`mvnw test`, main): **17 run, 0 failed**.
+- JUnit 5 unit tests (`mvnw test`, main): **17 run, 0 failed**.
 - Flakiness: the identical suite passed 89/89 in runs 2, 4 and 5, and again in run 6 with every spec executed
   separately in reverse order -> no flaky or order-dependent test observed.
 

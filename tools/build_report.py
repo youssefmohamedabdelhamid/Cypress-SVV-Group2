@@ -14,7 +14,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-from project_data import DEFECTS, TEAM, junit_stats, run_stats
+from project_data import DEFECTS, REPO_URL, TEAM, VERIFICATION, junit_stats, run_stats
 from testcase_catalog import CASES, MODULE, REQUIREMENTS, ROOT, collect_results, prefix, requirement_map
 
 OUT = ROOT / "Deliverables" / "D4_Report"
@@ -260,8 +260,8 @@ p("Instead of a toy example we built **MiniShop**, a small but realistic web sho
   f"Java (Spring Boot) backend. We wrote {NREQ} requirements for it and verified them with **{N} automated Cypress "
   "tests** designed with Equivalence Partitioning, Boundary Value Analysis, Decision Table and State Transition "
   "testing, plus 17 JUnit unit tests.")
-p("The report follows the six questions: chapters 3-7 explain the tool (questions 1-3), chapters 8-10 and 15-18 "
-  "show it working (question 4), chapters 11-14 link it to the course (question 5) and chapters 19-21 evaluate it "
+p("The report follows the six questions: chapters 3-7 explain the tool (questions 1-3), chapters 8-10 and 15-19 "
+  "show it working (question 4), chapters 11-14 link it to the course (question 5) and chapters 20-22 evaluate it "
   "(question 6). It ends with a Quick-Start Guide for classmates.")
 
 h1("Project Objectives", page_break=False)
@@ -284,7 +284,8 @@ p("**What it is.** Cypress is a front-end test automation tool for anything that
 table([["Aspect", "Cypress"],
        ["Purpose", "Automated end-to-end, component and API testing of web applications in a real browser"],
        ["License", "Cypress App (test runner): open source, MIT license, free. Cypress Cloud (recording, "
-                   "parallelisation, analytics): optional paid SaaS - not used in this project"],
+                   "parallelisation, analytics) is an optional hosted service with a free Starter tier and paid "
+                   "tiers (Team, Business, Enterprise) - not used in this project"],
        ["Test language", "JavaScript or TypeScript; Mocha syntax (describe / it / hooks) and Chai assertions"],
        ["Runs on", "Node.js on Windows, macOS and Linux"],
        ["Browsers", "Chrome-family browsers (Chrome, Edge, Electron), Firefox; WebKit experimental"],
@@ -304,9 +305,15 @@ table([["Level", "Does Cypress support it?", "In this project"],
        ["Unit", "Only indirectly (JavaScript functions); not for Java code", "17 JUnit 5 tests (QuantityPolicy, DiscountService)"],
        ["Integration", "Yes - API tests with cy.request; component tests mount single front-end components",
         "8 API tests (TC-API-01..08)"],
-       ["System", "Yes - main purpose: the whole application through the browser", "81 UI tests on the running MiniShop"],
-       ["Acceptance", "Yes - user journeys written from the user's point of view", "5 end-to-end journeys (TC-E2E-01..05)"]],
+       ["System", "Yes - main purpose: the whole integrated application through the browser", "81 UI tests on the running MiniShop"],
+       ["Acceptance", "Can automate acceptance criteria; acceptance itself is decided by users/customers",
+        "5 end-to-end journeys (TC-E2E-01..05) that automate acceptance-style scenarios"]],
       [2.6, 7.2, 6.6], "Test levels")
+p("**System vs acceptance testing.** *System testing* checks the complete, integrated system against its specified "
+  "requirements and is done by the development/test team - this is what our Cypress suite does. *Acceptance testing* "
+  "asks whether the system satisfies the users' or customer's needs and is ready to be accepted; it is defined by who "
+  "decides and against what (user needs, contract), not by the tool. Cypress can automate acceptance criteria, but our "
+  "E2E journeys were written by the team, not agreed with a real customer, so we call them acceptance-style system tests.")
 p("**Test types.** Cypress is a **functional** testing tool: it checks what the system does - correct pages, "
   "messages, totals and HTTP responses - for positive and negative inputs. It is well suited to regression testing "
   "because suites are fast to re-run. It also supports **network testing**: `cy.intercept` can spy on requests or "
@@ -317,13 +324,21 @@ p("**End-to-end vs component testing.** End-to-end (E2E) tests drive the real de
   "with Thymeleaf, so we use E2E testing only.")
 
 h1("Black-box and White-box Testing", page_break=False)
-p("Cypress tests are **black-box** tests: they are derived from the requirements and interact with the system only "
-  "through its user interface and HTTP API. They do not know how `QuantityPolicy` or `DiscountService` are coded. "
-  "This is why the four course techniques - all specification-based - fit Cypress naturally.")
-p("White-box (structure-based) testing needs access to the source code. In our project the white-box side is done "
-  "with **JUnit 5** on the two most critical rules (17 tests). Cypress can be combined with code-coverage "
-  "instrumentation, but we did not instrument the Java code, so **no code-coverage percentage is claimed** in this "
-  "report (see chapter 16.4).")
+p("In this project Cypress is used **primarily for black-box E2E testing**: the tests are derived from the "
+  "requirements and interact with the system only through its user interface and HTTP API. They do not know how "
+  "`QuantityPolicy` or `DiscountService` are coded. This is why the four course techniques - all specification-based "
+  "- fit our Cypress suite naturally.")
+p("Cypress itself is **not restricted to black-box testing**. Black-box or white-box is a property of how a test is "
+  "designed, not of the tool: Cypress tests can access the application's `window`, spy on or stub functions and "
+  "network calls, and collect code coverage from instrumented JavaScript; component tests are written with knowledge "
+  "of the component's internals. We simply did not need those options for a server-rendered Java application.")
+p("The same distinction applies to **JUnit**. JUnit 5 is a unit-testing *framework* (it runs test methods and "
+  "reports results); it is not automatically a white-box technique. A JUnit test is white-box only when its cases are "
+  "derived from the code structure (statements, branches, paths). Our 17 JUnit tests target two code units "
+  "(`QuantityPolicy`, `DiscountService`); their values were chosen from the same boundaries and rules as the Cypress "
+  "tests, so they are best described as unit-level tests designed with specification-based techniques and with "
+  "knowledge of the units' branches. We did not instrument the Java code, so **no code-coverage percentage is "
+  "claimed** in this report (see chapter 16.4).")
 
 # ================================================================== 6 Architecture
 h1("Cypress Architecture")
@@ -333,8 +348,10 @@ bullets([
     "browser, acts as an **HTTP proxy** for all traffic (which makes `cy.intercept` possible), executes "
     "`cy.request`, and writes screenshots, videos and reports.",
     "Inside the **browser**, the spec code runs in one iframe and the application under test in another, in the same "
-    "event loop. Cypress commands are queued and executed one after the other; each query and assertion is retried "
-    "until it passes or the timeout expires (**retry-ability**).",
+    "event loop. Cypress commands are queued and executed one after the other. **Queries** (`cy.get`, `cy.contains`, "
+    "`.find`) and the assertions linked to them are retried together until they pass or the timeout expires "
+    "(**retry-ability**). **Actions** (`.click`, `.type`) are not retried; they wait for the element to be actionable "
+    "and run once. Assertions chained to `cy.request()` run once on the response and do not re-send the request.",
     "The **command log** shows each command; a DOM snapshot is stored for each one, so the tester can \"time travel\".",
 ])
 figure(D / "02_cypress_architecture.png", "Cypress architecture and execution model (draw.io)", 15.5)
@@ -596,7 +613,8 @@ p(f"**Requirements coverage (measured):** {NREQ}/{NREQ} requirements are traced 
   "values, 4/4 decision rules, 9/9 valid and 3/3 invalid transitions.")
 p("**Source-code coverage was not measured.** Statement and branch coverage of the Java code would require "
   "instrumenting the running application (for example with the JaCoCo agent), which we did not do; therefore no "
-  "code-coverage percentage is claimed. Cypress is a black-box tool and the coverage above is specification-based. "
+  "code-coverage percentage is claimed. Requirements coverage (which requirements are tested) and source-code coverage "
+  "(which statements/branches are executed) are different measures; the figures above are specification-based only. "
   f"The JUnit suite on main: {J_MAIN[0]} tests, {J_MAIN[1]} failures.")
 
 # ================================================================== 17 failure demo
@@ -618,12 +636,12 @@ fails = [t for t in CASES if defect_res[t]["state"] == "failed"]
 rows = [["Failed test", "Assertion error reported by Cypress"]] + [[t, defect_res[t]["error"][:230]] for t in fails]
 table(rows, [3.4, 13], "Failed tests in run 3", 8.5)
 figure(S / "failure_demo_DEF-001" / "TC-CART-BVA-Q5_failed.png",
-       "Genuine Cypress failure screenshot: quantity 10 rejected (TC-CART-BVA-Q5, run 3)", 15.5)
+       "Genuine Cypress failure screenshot: quantity 10 rejected (TC-CART-BVA-Q5, run 3)", 14)
 p("**Reading the error.** The command log shows `PUT 400 /api/cart/items/1`: the server rejected the update. The "
   "assertion expected the message element to have `data-type=\"success\"` but it was `error`, and the page shows "
   "\"Quantity must be between 1 and 10.\" - a message that contradicts the requirement for the value 10.")
 figure(S / "failure_demo_DEF-001" / "TC-E2E-02_failed.png",
-       "Second failure: the E2E journey buying 10 items (TC-E2E-02, run 3)", 15.5)
+       "Second failure: the E2E journey buying 10 items (TC-E2E-02, run 3)", 11.5)
 h2("17.2 Root cause and defect report")
 d = DEFECTS[0]
 table([["Field", "DEF-001"], ["Title", d["title"]], ["Module / requirement", f"{d['module']} / {d['req']}"],
@@ -655,17 +673,36 @@ table(rows, [6, 2, 3.6, 3.6], "Before and after the defect correction", 9)
 figure(D / "charts" / "chart_before_after.png", "Results per module before and after the fix", 15)
 p(f"Run 4 passed **{R4['passed']}/{R4['total']}** and the JUnit suite {J_MAIN[0] - J_MAIN[1]}/{J_MAIN[0]}. To check "
   "stability and isolation, run 5 repeated the full suite (89/89) and run 6 executed every spec on its own in reverse "
-  "order (89/89): no flaky or order-dependent test was observed.")
+  "order (89/89): no flaky or order-dependent test was observed in these repeated executions. This does not prove "
+  "that the suite can never be flaky - only that no flakiness showed up.")
+
+# ================================================================== 18b student verification
+h1("Student Verification Runs (10 December 2026)")
+p("The historical runs 1-7 above were executed on 8 December 2026 and are kept unchanged. On **10 December 2026** "
+  "the team repeated the key steps independently on the same machine, after publishing the repository to GitHub "
+  f"({REPO_URL}). These are separate, student-performed verification runs. Counts and durations are those reported by "
+  "the students from the Cypress output; where a mochawesome report was saved, its counts were re-checked and match. "
+  "Durations are the Cypress CLI figures; the saved reports measure wall-clock time and are therefore somewhat longer.")
+table([["Run", "What was executed", "Branch", "Result", "Duration", "Evidence saved"]] +
+      [[v["id"], v["what"], v["branch"], v["result"], v["duration"], v["evidence"]] for v in VERIFICATION],
+      [1, 4.3, 2.6, 2.6, 1.6, 4.3], "Student-performed verification runs, 10 December 2026", 8)
+p("**Missing evidence is not reconstructed.** V1 ran in interactive mode, which writes no report, and the report of V4 "
+  "was overwritten by the following run (`trashAssetsBeforeRuns: true`), so both rely on the students' own observation. "
+  "The failure screenshot of V3 was recovered from the screenshot embedded in the saved V3 HTML report.")
+figure(ROOT / "Verified_Failing_Screenshots" / "TC-CART-BVA-Q5_failed_2026-12-10.png",
+       "Verification run V3 on the defective branch: TC-CART-BVA-Q5 fails at quantity 10 (10 Dec 2026)", 15)
+p("The verification confirms the historical result: the defect branch fails exactly at the upper boundary 10, the "
+  "corrected `main` passes the boundary suite, and the full regression is green (89/89).")
 
 # ================================================================== 19 strengths
 h1("Strengths and Limitations")
 table([["Strengths (observed in this project)", "Limitations"],
        ["Setup in minutes: one npm package with the runner included", "Tests only in JavaScript / TypeScript"],
-       ["Automatic waiting and retry-ability: no flaky test in 6 runs", "One browser and one tab at a time; a second origin needs cy.origin"],
+       ["Automatic waiting and retry-ability: no flaky test observed in repeated runs", "One browser and one tab at a time; a second origin needs cy.origin"],
        ["Interactive runner with time-travel snapshots", "No Safari; WebKit support is experimental"],
        ["Screenshots, videos and reports built in", "Browser behaviour can mask server rules (DEF-003, TEST-ISSUE-01)"],
        ["cy.intercept and cy.request for network and API testing", "Not for load, security, native mobile or desktop testing"],
-       ["Fixtures make EP/BVA/decision tables data-driven", "Parallel runs and dashboards need the paid Cypress Cloud"],
+       ["Fixtures make EP/BVA/decision tables data-driven", "Parallel runs need Cypress Cloud (free Starter tier, paid tiers for scale) or a manual CI split"],
        ["Free and open source (MIT), large community and documentation", "Asynchronous command queue is unusual for beginners (no return values)"]],
       [8.2, 8.2], "Strengths and limitations of Cypress")
 p("**When we would use Cypress:** web applications tested end-to-end by a team comfortable with JavaScript, when "
@@ -699,8 +736,8 @@ p(f"Cypress allowed us to test a realistic web application end to end with {N} a
   "message pointed to the cause, and the regression run proved the fix. The first execution even revealed two real "
   "defects in our own application, showing the value of automated black-box testing.")
 p("Answers to the six questions in one line each: (1) a free, open-source JavaScript tool for browser-based testing; "
-  "(2) system/acceptance-level functional black-box testing, plus API tests; (3) it runs inside the browser with "
-  "queued, automatically retried commands and built-in screenshots, videos and reports; (4) demonstrated on MiniShop "
+  "(2) mainly system-level functional E2E testing (black-box in our project, but not limited to it), plus API tests; "
+  "(3) it runs inside the browser with queued commands whose queries and assertions retry automatically, and built-in screenshots, videos and reports; (4) demonstrated on MiniShop "
   "including a failing test; (5) supports EP, BVA, decision tables and state transitions through data-driven tests; "
   "(6) excellent for JavaScript web teams, limited for non-browser, multi-tab and Safari scenarios.")
 
@@ -721,24 +758,27 @@ p("Tools: Spring Boot, Thymeleaf, H2, JUnit 5, Maven Wrapper, Node.js, Cypress, 
 # ================================================================== 23 Quick-Start Guide
 h1("Quick-Start Guide: Your First Cypress Test")
 p("This guide gets a classmate from zero to a first passing Cypress test and the full MiniShop demo in about 15 "
-  "minutes on Windows. The same commands work on macOS/Linux with `./` instead of `.\\`.", italic=True)
+  "minutes on **Windows (PowerShell)**. The `.bat` launch scripts are Windows-only; on macOS/Linux run the "
+  "underlying commands yourself (`./mvnw spring-boot:run`, `npx cypress open`).", italic=True)
 doc.add_heading("Step 1 - Install the required software", 3)
 table([["Software", "Get it from", "Check"],
-       ["Node.js LTS (includes npm)", "https://nodejs.org", "node -v   /   npm -v"],
-       ["JDK 21 (only for MiniShop)", "https://adoptium.net or Oracle", "java -version"],
-       ["Google Chrome", "https://www.google.com/chrome", "-"],
-       ["Git", "https://git-scm.com", "git --version"],
-       ["IntelliJ IDEA (optional)", "https://www.jetbrains.com/idea", "-"]], [5, 6.2, 5.2], None, 9)
+       ["Node.js LTS (includes npm)", "https://nodejs.org", "node -v ; npm -v"],
+       ["JDK 21 (for MiniShop)", "https://adoptium.net", "java -version"],
+       ["Google Chrome and Git", "google.com/chrome, git-scm.com", "git --version"]], [5, 6.2, 5.2], None, 9)
 doc.add_heading("Step 2 - Get the project and install Cypress", 3)
-code("""git clone <repository-url> Cypress_SVV_Project
-cd Cypress_SVV_Project\\MiniShop
-.\\setup.bat          # = mvnw.cmd clean package  +  npm ci  +  npx cypress verify""")
-p("In IntelliJ: *File > Open* > `MiniShop\\pom.xml` > *Open as Project*, set the Project SDK to JDK 21. For a brand-new "
-  "project of your own the only command needed is `npm install --save-dev cypress`.")
-doc.add_heading("Step 3 - Start the application", 3)
+code(f"""git clone {REPO_URL}.git Cypress_SVV_Project
+cd Cypress_SVV_Project\\MiniShop       # ALL Cypress commands run in this folder
+npm ci                                 # exact versions from package-lock.json (Cypress 16.5.0)
+npx cypress install                    # downloads the Cypress 16.5.0 binary if it is missing
+npx cypress verify                     # checks that the binary starts""")
+p("`.\\setup.bat` does the same and also builds the Java app (`mvnw.cmd clean package`). For a brand-new project of "
+  "your own the only command needed is `npm install --save-dev cypress`.")
+doc.add_heading("Step 3 - Start the application and keep it running", 3)
 code(""".\\start-app.bat      # wait for "Started MiniShopApplication", then open http://localhost:8080""")
+p("Leave this window open: the Spring Boot server must keep running on **localhost:8080** while Cypress runs. "
+  "Use a **second** PowerShell window, again inside `MiniShop`, for the Cypress commands below.")
 doc.add_heading("Step 4 - Write your first test", 3)
-p("Create the file `cypress\\e2e\\first.cy.js` with this content:")
+p("Create the file `MiniShop\\cypress\\e2e\\first.cy.js` with this content:")
 code("""describe('My first Cypress test', () => {
   it('searches the catalog and adds a product to the cart', () => {
     cy.visit('/');                                       // baseUrl comes from cypress.config.js
@@ -751,17 +791,21 @@ code("""describe('My first Cypress test', () => {
   });
 });""")
 p("Read it as a user story: open the page, type, click, then **assert** with `should`. There is no `wait`: each "
-  "`should` is retried for up to 6 seconds until the page matches. (The same test, written with our `getByCy` shortcut, is "
-  "`Deliverables/D2_Live_Demo/10-live-demo.cy.js`; it passed on our machine.)")
+  "query (`cy.get`) and its `should` are retried together for up to 6 seconds until the page matches; the `click` "
+  "actions are not retried. (The same test with our `getByCy` shortcut is `Deliverables/D2_Live_Demo/10-live-demo.cy.js`.) "
+  "**Note:** `first.cy.js` matches the spec pattern, so a full run now has 90 tests instead of the original 89. Delete "
+  "it (or keep it outside `cypress\\e2e`) before reproducing the 89-test results.")
 doc.add_heading("Step 5 - Run it", 3)
-table([["Mode", "Command", "Use it for"],
-       ["Interactive", ".\\open-cypress.bat  (npx cypress open)", "writing and debugging; pick E2E > Chrome > first.cy.js"],
-       ["Headless, one spec", ".\\run-tests.bat cypress\\e2e\\first.cy.js", "quick check from the terminal"],
-       ["Headless, whole suite", ".\\run-tests.bat  (npx cypress run)", "regression / CI - all 89 tests"],
-       ["Report", ".\\generate-report.bat", "open the HTML report and statistics"]], [3.4, 7, 6], None, 9)
+table([["Mode", "Command (inside MiniShop)", "Use it for"],
+       ["Interactive", "npx cypress open --e2e --browser chrome", "writing and debugging; pick first.cy.js"],
+       ["Headless, one spec", "npx cypress run --browser chrome --spec cypress\\e2e\\first.cy.js", "quick check"],
+       ["Headless, whole suite", "npx cypress run --browser chrome", "regression - the 89 original tests"],
+       ["Scripts", ".\\open-cypress.bat, .\\run-tests.bat, .\\generate-report.bat", "same, plus statistics/report"]],
+      [3.2, 8, 5.2], None, 8.5)
 doc.add_heading("Step 6 - Understand the results", 3)
 bullets([
-    "**Green tick / red cross** per test in the runner or console; the exit code of `cypress run` is the number of failed tests.",
+    "**Green tick / red cross** per test. Exit code of `cypress run`: by default 0 if all pass, otherwise the number "
+    "of failed tests (1 for errors such as no specs found); with `--posix-exit-codes` it is always 1 on failures.",
     "**Click a command** in the runner's command log to see the page at that moment (time travel).",
     "**Failure message** = what was expected vs what was found, e.g. *expected 'success' but the value was 'error'*.",
     "**Artifacts:** `cypress\\screenshots` (on failure), `cypress\\videos` (one MP4 per spec), `cypress\\reports\\html\\index.html`.",
@@ -772,9 +816,7 @@ p("The fastest way to learn to read Cypress results is to break your own test: c
   "`should('have.text', '2')`, save, and watch the runner. After 6 seconds of retrying the test turns red with "
   "*expected <span.badge> to have text '2', but the text was '1'*. Click the red line: Cypress highlights the element "
   "and shows the page as it was. Change it back to `'1'` - the runner re-runs automatically and the test is green. "
-  "Figure " + str(fig_no + 1) + " shows a real failure from our project in the same runner view.")
-figure(S / "failure_demo_DEF-001" / "TC-CART-BVA-Q5_failed.png",
-       "Reading a failure in the Cypress runner: command log (left), application (right), red assertion", 13)
+  "Chapter 17 shows a real failure from our project in the same runner view.")
 doc.add_heading("Step 6c - Make it data-driven (EP / BVA)", 3)
 p("Put the test values in a fixture and loop over them - one `it` per value. This is how all our EP, BVA and "
   "decision-table tests are written:")
@@ -799,10 +841,11 @@ table([["Error / symptom", "Solution"],
        ["cy.visit() failed trying to load http://localhost:8080", "Start the app first (start-app.bat) and wait until it is ready."],
        ["Timed out retrying after 6000ms: expected to find element", "Wrong selector or the page is different - check data-cy in the HTML; use the runner to inspect."],
        ["'mvnw.cmd' / 'java' is not recognized", "Install JDK 21, set JAVA_HOME, open a new terminal; run from the MiniShop folder."],
-       ["Cypress binary missing / install script blocked (npm 11)", "npx cypress install; keep the allowScripts entry in package.json."],
+       ["No version of Cypress is installed / Cypress executable not found at ...\\Cypress\\Cache\\16.5.0", "Inside MiniShop: npx cypress install, then npx cypress verify (npm 11 may block the install script; keep the allowScripts entry in package.json)."],
+       ["Cypress opens a new, empty project / asks to create cypress.config.js", "You started it in the parent folder. Close it, cd into MiniShop and run npx cypress open again; do not let it scaffold files in the parent."],
        ["Port 8080 already in use", "Close the other program, or change server.port and baseUrl together."],
        ["Test still passes/fails after git checkout", "The old build is still running - restart start-app.bat."],
-       ["Flaky test / cy.wait(5000) in your code", "Remove fixed waits; assert on the result or wait for an intercepted alias."],
+       ["Unstable test / cy.wait(5000) in your code", "Remove fixed waits; assert on the result or wait for an intercepted alias."],
        ["Browser blocks invalid input before the server sees it", "Use novalidate on forms under test, or test the rule through cy.request."]],
       [7, 9.4], None, 8.5)
 doc.add_heading("Step 8 - Useful links", 3)
@@ -812,7 +855,7 @@ bullets([
     "Best practices: https://docs.cypress.io/app/core-concepts/best-practices",
     "Retry-ability: https://docs.cypress.io/app/core-concepts/retry-ability",
     "cy.intercept: https://docs.cypress.io/api/commands/intercept  -  cy.request: https://docs.cypress.io/api/commands/request",
-    "Our repository README (full setup, demo and troubleshooting): README.md in the project root",
+    f"Our repository: {REPO_URL} (README with full setup, demo and troubleshooting)",
 ])
 
 path = OUT / "Cypress_Group2_Report.docx"

@@ -101,3 +101,31 @@ def junit_stats(folder):
         if m:
             tot += int(m.group(1)); fail += int(m.group(2)) + int(m.group(3))
     return tot, fail
+
+
+# ------------------------------------------------------------------ student verification (10 Dec 2026)
+# Independent runs performed by the students on 10 December 2026 (local time UTC+2). Counts and the Cypress CLI
+# durations are the values reported by the students; where a saved mochawesome report exists its counts were
+# re-checked (they match) and its location is given. The mochawesome "duration" is wall-clock time of the whole run
+# and is therefore longer than the CLI figure. Historical runs 1-7 (8 Dec 2026) are unchanged.
+VERIFICATION = [
+    dict(id="V1", what="Interactive registration testing (cypress open, 01-registration.cy.js)", branch="main",
+         result="18/18 passed", duration="-", evidence="none saved (interactive mode writes no report)",
+         checked="student-reported only"),
+    dict(id="V2", what="Initial full Cypress suite (cypress run, 9 specs)", branch="main",
+         result="89/89 passed", duration="60 s (CLI)", evidence="Verified_Passing_Reports/html/index.html + videos",
+         checked="report: 89 tests, 89 passed, 0 failed, 13:38-13:39"),
+    dict(id="V3", what="Boundary value suite on the defective build (04-cart-bva.cy.js)",
+         branch="demo/defect-quantity-boundary", result="14/15 passed, 1 failed (TC-CART-BVA-Q5)",
+         duration="13 s", evidence="Verified_Failing_Reports/html/index.html + video; "
+                                   "Verified_Failing_Screenshots/TC-CART-BVA-Q5_failed_2026-12-10.png",
+         checked="report: 15 tests, 14 passed, 1 failed, 13:55-13:56"),
+    dict(id="V4", what="Retest of the BVA suite on corrected main (04-cart-bva.cy.js)", branch="main",
+         result="15/15 passed", duration="7 s (CLI)", evidence="none saved (report overwritten by the next run)",
+         checked="student-reported only"),
+    dict(id="V5", what="Final full regression (cypress run, 9 specs)", branch="main",
+         result="89/89 passed", duration="57 s (CLI)",
+         evidence="Verified_Regression_Reports/html/index.html and Verified_Regression_Reports/reports/html/index.html",
+         checked="two saved reports, both 89 passed, 0 failed (13:59-14:00 and 14:02-14:03)"),
+]
+REPO_URL = "https://github.com/youssefmohamedabdelhamid/Cypress-SVV-Group2"

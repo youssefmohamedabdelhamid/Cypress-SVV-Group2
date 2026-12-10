@@ -7,6 +7,9 @@ code is allowed only if every member **can explain every line**, so everyone sho
 Key numbers (all from real runs): **89** Cypress tests in **9** specs, **34** requirements, **17** JUnit tests.
 Run 1: 82/89 (7 genuine failures -> DEF-002, DEF-003, TEST-ISSUE-01). Run 3 (defect branch): 87/89.
 Run 4 (regression): 89/89. Runs 5, 6 and 7: 89/89. About 1 minute per full run. Code coverage: **not measured**.
+Our own verification on 10 Dec 2026: registration 18/18 (interactive), full suite 89/89 (60 s), defect branch BVA
+14/15 (13 s), retest on main 15/15 (7 s), final regression 89/89 (57 s). Repository:
+https://github.com/youssefmohamedabdelhamid/Cypress-SVV-Group2
 
 ---
 
@@ -35,8 +38,9 @@ and ran all 89 tests again as regression - all pass."
 
 **Fatma (what Cypress is, where it fits, EP, registration/login).**
 "Cypress is a free, MIT-licensed tool for testing web applications in a real browser. Tests are written in JavaScript
-or TypeScript, it runs on Windows, macOS and Linux, and supports Chrome, Edge, Electron and Firefox. It works at
-system and acceptance level, and with `cy.request` also at API level. It is a functional, black-box tool - it is not
+or TypeScript, it runs on Windows, macOS and Linux, and supports Chrome, Edge, Electron and Firefox. We use it at
+system level (E2E), and with `cy.request` also at API level; it can automate acceptance criteria, but acceptance is
+decided by users. We use it black-box, although the tool is not limited to black-box. It is not
 for load or security testing. For EP we split the password length into three classes: shorter than 8, 8 to 20, longer
 than 20, and test one representative of each. E-mail format is partitioned the same way. One interesting result: our
 first invalid e-mail contained a space, but Chrome removed it before sending, so the test failed for a test-design
@@ -54,8 +58,8 @@ JavaScript, one tab, no Safari, and not for load testing."
 "The cart and checkout behave like a state machine: Empty, Cart with products, Checkout, Validation error and Order
 confirmed. Our seven ST tests walk all valid transitions and also try invalid ones, for example opening checkout with
 an empty cart, which must redirect back. Results are read in the console, the interactive runner and the HTML report;
-our script computes statistics per module and technique. Across six runs we always got 89 of 89 on the correct code,
-so no flaky tests. Compared with Selenium and Playwright, Cypress is the easiest for a JavaScript web team, while
+our script computes statistics per module and technique. Across the repeated runs we always got 89 of 89 on the correct code,
+so no flaky test was observed. Compared with Selenium and Playwright, Cypress is the easiest for a JavaScript web team, while
 Selenium supports more languages and Safari, and Playwright supports several tabs and WebKit. Conclusion: Cypress
 fitted our project very well."
 
@@ -83,14 +87,15 @@ fitted our project very well."
 1. **What is Cypress and why did you choose it?** - An open-source (MIT) JavaScript tool for testing web apps in a
    real browser. It is easy to install, waits automatically and has the best interactive debugging of the tools we looked at.
 2. **Is Cypress free?** - The test runner (Cypress App) is free and open source. Cypress Cloud - recording,
-   parallelisation, dashboards - is a paid service; we did not use it.
+   parallelisation, analytics - is optional, with a free Starter tier and paid tiers; we did not use it.
 3. **Which languages and browsers?** - Tests in JavaScript or TypeScript. Chrome, Edge, Electron, Firefox; WebKit is
    experimental; no real Safari.
 4. **How is Cypress different from Selenium?** - Selenium controls the browser from outside through the WebDriver
    protocol; Cypress runs inside the browser next to the app, so it can wait automatically, read the DOM directly and
    control the network. Selenium supports more languages and browsers.
 5. **What is retry-ability?** - Queries like `cy.get` and their assertions are retried until the assertion passes or the
-   timeout (we use 6 s) runs out. Actions like `click` are not retried. That is why we need no fixed waits.
+   timeout (we use 6 s) runs out. Actions like `click` are not retried (they wait until the element is actionable, then run once), and assertions
+   chained to `cy.request` run once on the response without re-sending it. That is why we need no fixed waits.
 6. **Why no `cy.wait(5000)`?** - Fixed waits make tests slow when the app is fast and flaky when it is slow. We assert on
    the expected state, or wait for an aliased network request: `cy.wait('@updateQty')`.
 7. **What does test isolation mean in your project?** - Cypress clears cookies, local storage and session storage before
@@ -107,7 +112,8 @@ fitted our project very well."
 12. **How do you get reports?** - `cypress-mochawesome-reporter` creates an HTML report with embedded screenshots and
     videos; our script computes per-module and per-technique statistics.
 13. **Interactive vs headless?** - `cypress open` shows the runner for writing and debugging with time travel;
-    `cypress run` runs headless for regression or CI, and its exit code is the number of failed tests.
+    `cypress run` runs headless for regression or CI, and by default its exit code is the number of failed tests
+    (0 = all passed); with `--posix-exit-codes` it exits with 1 on failures.
 
 ### Questions about Java and Spring Boot
 14. **Why did you write your own SUT?** - The project needs real logic worth testing; writing it let us define 34
@@ -133,7 +139,9 @@ fitted our project very well."
 25. **Which states and transitions do you test?** - S0 Empty, S1 Cart with products, S2 Checkout, S3 Validation error,
     S4 Order confirmed; 9 valid transitions and 3 invalid ones (checkout with empty cart, posting an order with an empty
     cart, re-submitting after confirmation).
-26. **Is Cypress black-box or white-box?** - Black-box. Our white-box tests are the 17 JUnit tests.
+26. **Is Cypress black-box or white-box?** - We used it black-box, but the tool is not restricted to that (it can stub
+    app code and collect coverage). JUnit is a framework, not a technique: our 17 JUnit tests are unit tests, and a test
+    is white-box only when its cases are derived from the code structure.
 27. **What is your code coverage?** - We did not measure code coverage, so we do not claim any. We measured
     requirements coverage (34/34) and technique coverage (all partitions, 15/15 boundary values, 4/4 rules, all transitions).
 
@@ -154,7 +162,7 @@ fitted our project very well."
     quantities, so our server message never appeared (fixed with `novalidate`); DEF-002 - the empty cart still showed
     the table because CSS overrode the `hidden` attribute.
 34. **Are your tests flaky?** - We ran the suite seven times on the final code, including once spec by spec in reverse
-    order - 89/89 every time.
+    order - 89/89 every time, and again on 10 Dec 2026. No flaky test was observed; that does not prove none can occur.
 35. **Did AI write your tests?** - Yes, with AI assistance, which is disclosed in the README as the project allows.
     We reviewed the code and can explain every line (practise with section 3).
 

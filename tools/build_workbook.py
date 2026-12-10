@@ -6,7 +6,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
-from project_data import DEFECTS, GROUP, PROJECT, REPORTS, TEAM, run_stats
+from project_data import DEFECTS, GROUP, PROJECT, REPO_URL, REPORTS, TEAM, VERIFICATION, run_stats
 from testcase_catalog import CASES, MODULE, REQUIREMENTS, ROOT, SPECS, collect_results, prefix
 
 OUT = ROOT / "Testing" / "Test_Cases" / "MiniShop_Test_Case_Workbook.xlsx"
@@ -200,6 +200,19 @@ block("State transitions - cart & checkout", ["From", "Event", "To", "Valid?", "
        ["S0", "open checkout", "S2", "Invalid - blocked", "TC-ST-05", final["TC-ST-05"]["state"]],
        ["S0", "POST order", "S4", "Invalid - blocked", "TC-ST-06", final["TC-ST-06"]["state"]],
        ["S4", "re-open checkout", "S2", "Invalid - blocked", "TC-ST-07", final["TC-ST-07"]["state"]]])
+
+# ---------------------------------------------------------------- student verification (10 Dec 2026)
+ws = wb.create_sheet("Student Verification")
+ws["A1"] = "Student-performed verification runs - 10 December 2026 (separate from historical runs 1-7)"
+ws["A1"].font = Font(bold=True, size=13)
+ws["A2"] = ("Results and CLI durations as reported by the students. Where a saved mochawesome report exists, its counts "
+            "were re-checked and match. Runs without saved evidence are marked as such; nothing was reconstructed.")
+ws["A3"] = f"Repository: {REPO_URL} (branches main and demo/defect-quantity-boundary)"
+header(ws, 5, ["Run", "What was executed", "Branch", "Result", "Duration", "Evidence location", "Check of saved evidence"],
+       [6, 52, 30, 30, 14, 70, 50])
+for i, v in enumerate(VERIFICATION):
+    body(ws, 6 + i, [v["id"], v["what"], v["branch"], v["result"], v["duration"], v["evidence"], v["checked"]])
+as_table(ws, "StudentVerification", f"A5:G{5 + len(VERIFICATION)}")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 wb.save(OUT)

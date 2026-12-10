@@ -1,19 +1,19 @@
-# Publishing the repository to GitHub (needs your GitHub account)
+# Publishing the repository to GitHub - done
 
-The repository is complete locally. Pushing it needs your own GitHub login, which only you can do.
+The repository is published at <https://github.com/youssefmohamedabdelhamid/Cypress-SVV-Group2>.
+Both branches were pushed by the team: `main` (correct code) and `demo/defect-quantity-boundary` (injected defect
+DEF-001 for the failure demo). The defect branch must never be merged into `main`.
 
-1. Sign in at <https://github.com> and click **New repository**.
-   - Name: `minishop-cypress-svv` (any name works). Visibility: Public or Private as your instructor requires.
-   - **Do not** tick "Add a README", ".gitignore" or "license" (the repository must be empty).
-2. Open PowerShell in `C:\Users\asus\Cypress_SVV_Project` and run (replace `<user>`):
-   ```powershell
-   git remote add origin https://github.com/<user>/minishop-cypress-svv.git
-   git push -u origin main
-   git push origin demo/defect-quantity-boundary
-   ```
-   Git for Windows opens a browser window to sign in the first time (Git Credential Manager). No token has to be typed.
-3. Refresh the GitHub page: you should see the README, both branches (branch drop-down) and the commit history.
-4. Optional: add the team members as collaborators (*Settings > Collaborators*).
+Clone it with:
+```powershell
+git clone https://github.com/youssefmohamedabdelhamid/Cypress-SVV-Group2.git Cypress_SVV_Project
+```
+
+Pushing later changes (from `C:\Users\asus\Cypress_SVV_Project`, on `main`):
+```powershell
+git push origin main
+```
+Git Credential Manager opens a browser sign-in the first time; no token has to be typed. Never force-push.
 
 What is **not** in the repository (by design, see `.gitignore`): `node_modules/`, `MiniShop/target/`,
 fresh Cypress output folders, the per-spec videos of runs 1-3 (still on disk in `Testing/Test_Reports/`),

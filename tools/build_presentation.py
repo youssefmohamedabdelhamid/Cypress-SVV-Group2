@@ -10,7 +10,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Emu, Inches, Pt
 
-from project_data import TEAM, run_stats
+from project_data import REPO_URL, TEAM, VERIFICATION, run_stats
 from testcase_catalog import CASES, REQUIREMENTS, ROOT
 
 OUT = ROOT / "Deliverables" / "D1_Presentation"
@@ -216,9 +216,9 @@ rows = [["#", "Question", "Slides", "Speaker"],
         ["1", "What is it? Purpose, license, platforms, users", "3-4", FATMA],
         ["2", "Where does it fit? Level, type, black/white box", "5", FATMA],
         ["3", "How does it work? Architecture, install, commands, reports", "6-12", f"{BARAA} / {MOSTAFA} / {YOUSSEF}"],
-        ["4", "Show it working: MiniShop, live demo, failing test, results", "13-16, 22-26", f"{FATMA} / {MOSTAFA} / {BARAA} / {YOUSSEF}"],
+        ["4", "Show it working: MiniShop, live demo, failing test, results", "13-16, 22-27", f"{FATMA} / {MOSTAFA} / {BARAA} / {YOUSSEF}"],
         ["5", "Link to the course: EP, BVA, decision table, state transition", "17-21", "EP Fatma, BVA Baraa, DT Mostafa, ST Youssef"],
-        ["6", "How good is it? Strengths, limits, alternatives", "27-30", f"{MOSTAFA} / {YOUSSEF}"]]
+        ["6", "How good is it? Strengths, limits, alternatives", "28-31", f"{MOSTAFA} / {YOUSSEF}"]]
 table(s, Inches(0.6), Inches(1.5), Inches(12.1), rows, [0.5, 5.9, 1.6, 4.1], 15, 0.6)
 text(s, Inches(0.6), Inches(6.1), Inches(12), Inches(0.6),
      "The split of topics is our proposed presentation plan; everyone answers questions on any part.", 13, False, GREY)
@@ -230,14 +230,15 @@ s = new_slide("What is Cypress?", "Question 1", FATMA, """
 Cypress is a front-end test automation tool for anything that runs in a browser. Its key idea: it runs inside the
 browser, in the same run loop as the application, so it sees the DOM and the network directly and can wait for
 elements automatically. The Cypress App - the test runner we use - is open source under the MIT license and free.
-Cypress Cloud (recording, parallelisation, dashboards) is a separate paid service that we did not need.
+Cypress Cloud (recording, parallelisation, analytics) is a separate hosted service with a free Starter tier and paid
+tiers; we did not need it.
 Tests are written in JavaScript or TypeScript with Mocha's describe/it and Chai assertions. It runs on Windows, macOS
 and Linux and drives Chrome-family browsers (Chrome, Edge, Electron), Firefox, and experimentally WebKit.
 Users are front-end developers and QA engineers in web teams; it is one of the most downloaded test tools on npm.
 """)
 bullets(s, Inches(0.6), Inches(1.45), Inches(7.4), Inches(5.4), [
     "**Purpose: **automated testing of web applications in a real browser - end-to-end, component and API tests",
-    "**License: **Cypress App is open source (MIT) and free; Cypress Cloud is an optional paid SaaS",
+    "**License: **Cypress App is open source (MIT) and free; Cypress Cloud is optional, with free and paid tiers",
     "**Language: **tests in JavaScript / TypeScript (Mocha describe / it, Chai assertions), runs on Node.js",
     "**Platforms: **Windows, macOS, Linux",
     "**Browsers: **Chrome, Edge, Electron, Firefox; WebKit experimental",
@@ -251,18 +252,21 @@ text(s, Inches(8.3), Inches(4.9), Inches(4.6), Inches(0.6), "Our SUT MiniShop - 
 
 # ---------------------------------------------------------------- Q2
 s = new_slide("Where does Cypress fit?", "Question 2", FATMA, """
-Cypress is mainly a system-level and acceptance-level tool: it drives the complete application through the browser,
-like a user. With cy.request it also tests the HTTP API (integration / system level), and Cypress component testing
+Cypress is mainly a system-level E2E tool: it drives the complete application through the browser, like a user. It can
+also automate acceptance criteria, but acceptance testing means users or the customer decide whether the system meets
+their needs - our journeys are acceptance-style system tests written by the team. With cy.request it also tests the HTTP API (integration / system level), and Cypress component testing
 mounts single React/Vue/Angular components, which is closer to unit or integration testing - we did not use that because
 our UI is server-rendered Thymeleaf. The test type is functional; it is not a performance or security tool.
-Cypress itself is black-box: our tests only know the requirements, the pages and the API. The white-box part of our
-project - JUnit tests on QuantityPolicy and DiscountService - is done with JUnit, not with Cypress.
+In our project Cypress is used black-box: our tests only know the requirements, the pages and the API. But the tool is
+not restricted to black-box - it can spy on the app window, stub functions and collect code coverage. Likewise JUnit is a
+framework, not a technique: a JUnit test is white-box only if its cases come from the code structure. Our 17 JUnit tests
+are unit tests on QuantityPolicy and DiscountService.
 """)
 rows = [["Dimension", "Cypress", "In our project"],
-        ["Test level", "System and acceptance (E2E); integration via API; component tests", "System tests through UI and REST API"],
+        ["Test level", "System (E2E); API/integration; component; can automate acceptance criteria", "System tests through UI and REST API"],
         ["Test type", "Functional, regression, UI, API, network behaviour", "Functional + regression (89 tests)"],
         ["Not suited for", "Load / performance, security scanning, native mobile apps", "-"],
-        ["Box", "Black-box (drives the running app); no code inspection", "Black-box; white-box done with 17 JUnit tests"],
+        ["Box", "Mostly black-box; not restricted to it (spies, stubs, coverage)", "Black-box E2E; 17 JUnit unit tests"],
         ["Who writes tests", "Developers and testers (JavaScript)", "Our group"]]
 table(s, Inches(0.6), Inches(1.5), Inches(12.1), rows, [2.3, 5.4, 4.4], 15, 0.62)
 text(s, Inches(0.6), Inches(5.8), Inches(12), Inches(0.9),
@@ -318,14 +322,15 @@ bullets(s, Inches(0.6), Inches(4.6), Inches(5.8), Inches(2.3), [
 
 s = new_slide("Core concepts", "Question 3", MOSTAFA, """
 Five ideas explain how Cypress behaves. Commands are queued and run asynchronously, so we chain them instead of using
-return values. Every query plus assertion is retried until it passes or times out (default 4 seconds, we use 6) - this
-is why we never write fixed waits. Test isolation: before each test Cypress clears cookies and storage, and our global
+return values. Queries like cy.get and the assertions linked to them retry together until they pass or time
+out (default 4 seconds, we use 6) - this is why we never write fixed waits. Actions like click run once after waiting until
+the element is actionable, and assertions on cy.request run once on the response - the request is not repeated. Test isolation: before each test Cypress clears cookies and storage, and our global
 beforeEach resets the database. Selectors: we use data-cy attributes only, which do not change when CSS changes.
 And the network layer: cy.request sends HTTP calls directly, cy.intercept spies on or stubs browser requests.
 """)
 rows = [["Concept", "Meaning", "How we use it"],
         ["Command chain", "cy.get().type().should() are queued and run in order", "every test"],
-        ["Retry-ability", "queries + assertions retry until pass / timeout (6 s)", "no cy.wait(ms) anywhere"],
+        ["Retry-ability", "queries + linked assertions retry (6 s); actions and cy.request assertions do not", "no cy.wait(ms) anywhere"],
         ["Test isolation", "clean browser state per test", "+ POST /api/test/reset in beforeEach"],
         ["Selectors", "stable data-cy attributes", "cy.getByCy('cart-total')"],
         ["Fixtures", "external JSON test data", "EP / BVA / decision-table tables"],
@@ -408,7 +413,7 @@ text(s, Inches(0.5), Inches(6.1), Inches(7.6), Inches(0.5), "Runner screenshot s
      12, False, GREY, PP_ALIGN.CENTER)
 bullets(s, Inches(8.4), Inches(1.5), Inches(4.5), Inches(5.3), [
     "**cypress open: **interactive runner, time-travel snapshots, live reload",
-    "**cypress run: **headless, CI, exit code = number of failed tests",
+    "**cypress run: **headless, CI; default exit code = number of failed tests, --posix-exit-codes gives 1",
     "**Artifacts: **screenshot on failure, MP4 video per spec",
     "**Report: **mochawesome HTML + our statistics script (per module, per technique)",
 ], 16)
@@ -554,7 +559,7 @@ These are all six real runs. Run 1 was the first execution of the new suite: {R1
 planned - two were real defects in our own app: the browser's built-in validation blocked invalid quantities before the
 server could answer (DEF-003), and the empty cart still showed the cart table (DEF-002); one was a test-design issue.
 After fixing them run 2 passed. Run 3 is the planned failure demo, run 4 the regression, run 5 a repeat and run 6 ran
-every spec alone in reverse order - always {R4['total']} of {R4['total']}, so no flaky or order-dependent tests.
+every spec alone in reverse order - always {R4['total']} of {R4['total']}; no flaky or order-dependent test was observed.
 """)
 picture(s, D / "charts" / "chart_runs.png", Inches(0.4), Inches(1.35), Inches(7.6), Inches(4.4), False)
 rows = [["Defect", "Found by", "Status"], ["DEF-001 boundary '<'", "BVA-Q5, E2E-02", "fixed (demo)"],
@@ -565,20 +570,36 @@ text(s, Inches(8.2), Inches(4.3), Inches(4.8), Inches(2.4),
      [f"Final: {R4['passed']}/{R4['total']} passed", f"{len(REQUIREMENTS)}/{len(REQUIREMENTS)} requirements verified",
       "17/17 JUnit tests pass", "Code coverage was not measured"], 15, True, NAVY)
 
+s = new_slide("Our own verification - 10 December 2026", "Question 4", FATMA, f"""
+The runs so far are from 8 December. On 10 December we repeated the key steps ourselves after publishing the repository on
+GitHub. Interactive registration testing passed 18 of 18. The full suite passed 89 of 89 in about a minute. On the defect
+branch the boundary suite failed exactly one test, quantity 10, 14 of 15. On the corrected main branch the retest passed
+15 of 15, and the final regression 89 of 89. Where reports were saved we keep them in the Verified folders; the
+interactive run and the retest left no saved report, so for those two we only have our own observation.
+""")
+rows = [["Run", "Branch", "Result", "Time", "Evidence"]] + [
+    [v["what"].split(" (")[0], v["branch"].replace("demo/defect-quantity-boundary", "defect branch"), v["result"],
+     v["duration"].replace(" (CLI)", ""), "saved report" if "Verified" in v["evidence"] else "not saved"]
+    for v in VERIFICATION]
+table(s, Inches(0.5), Inches(1.45), Inches(12.3), rows, [4.6, 1.9, 3.0, 1.0, 1.8], 13, 0.55)
+text(s, Inches(0.5), Inches(5.3), Inches(12.3), Inches(1.4),
+     ["Historical runs 1-7 are unchanged; these are separate student-performed runs.",
+      f"Evidence: Verified_*_Reports, Verified_Failing_Screenshots  -  {REPO_URL}"], 14, False, GREY)
+
 # ---------------------------------------------------------------- Q6
 section("6. How good is Cypress?", "Strengths, limitations, alternatives, when to use it", MOSTAFA,
         "Question six: our evaluation.")
 s = new_slide("Strengths and limitations", "Question 6", MOSTAFA, """
 From our own experience. Strengths: setup took minutes, the automatic waiting made the tests stable - three full runs and a
-reverse-order run without one flaky failure - and the runner, screenshots and videos made the failures easy to understand.
+reverse-order run with no flaky failure observed - and the runner, screenshots and videos made the failures easy to understand.
 Limitations we met or read about: only JavaScript/TypeScript; only one browser and one tab at a time; visiting a second
 origin needs cy.origin; no Safari, only experimental WebKit; the browser itself can interfere, as we saw with the e-mail
-field and native validation; and it is not a load testing tool. Parallel runs and dashboards need the paid Cloud.
+field and native validation; and it is not a load testing tool. Parallel runs need Cypress Cloud - free Starter tier, paid tiers for scale - or a CI split.
 """)
 text(s, Inches(0.6), Inches(1.4), Inches(6), Inches(0.5), "Strengths", 22, True, GREEN)
 bullets(s, Inches(0.6), Inches(1.95), Inches(6), Inches(5), [
     "Fast setup: one npm package, runner included",
-    "Automatic waiting + retry-ability: no flaky tests in our 6 runs",
+    "Automatic waiting + retry-ability: no flaky test observed in repeated runs",
     "Interactive runner with time travel; great debugging",
     "Screenshots, videos and reports built in",
     "Network control: cy.intercept stubs / spies, cy.request for API",
@@ -592,7 +613,7 @@ bullets(s, Inches(6.9), Inches(1.95), Inches(6), Inches(5), [
     "No Safari; WebKit only experimental",
     "Real browser behaviour can hide server rules (we hit it twice)",
     "No load / performance or security testing",
-    "Parallelisation and dashboards: paid Cypress Cloud",
+    "Parallel runs: Cypress Cloud (free + paid tiers) or CI split",
 ], 16)
 
 s = new_slide("Alternatives", "Question 6", YOUSSEF, """
@@ -608,7 +629,7 @@ rows = [["Criterion", "Cypress", "Selenium WebDriver", "Playwright"],
         ["Architecture", "runs inside the browser", "WebDriver protocol (remote)", "DevTools-style protocols"],
         ["Waiting", "automatic retry", "explicit / implicit waits", "auto-waiting"],
         ["Tabs / origins", "one tab; cy.origin", "multiple", "multiple"],
-        ["Parallel runs", "Cypress Cloud (paid) or CI split", "Selenium Grid", "built in, free"],
+        ["Parallel runs", "Cypress Cloud (free/paid tiers) or CI split", "Selenium Grid", "built in, free"],
         ["Debugging", "interactive runner, time travel", "IDE debugger, logs", "trace viewer, inspector"],
         ["License", "MIT", "Apache 2.0", "Apache 2.0"]]
 table(s, Inches(0.5), Inches(1.45), Inches(12.3), rows, [2.1, 3.4, 3.4, 3.4], 14, 0.55)
@@ -646,7 +667,8 @@ reproduce it in under fifteen minutes. Thank you. We are happy to take questions
 rows = [["What", "Result"], ["Tests", f"{N} Cypress + 17 JUnit"], ["Requirements verified", f"{len(REQUIREMENTS)} / {len(REQUIREMENTS)}"],
         ["Techniques", "EP, BVA, decision table, state transition"], ["Failure demo", f"run 3: {R3['passed']} passed / {R3['failed']} failed"],
         ["Regression", f"run 4: {R4['passed']} / {R4['total']} passed"], ["Real defects found", "DEF-002, DEF-003 (run 1)"],
-        ["Repository", "README + quick-start guide; reproducible < 15 min"]]
+        ["Re-verified 10 Dec", "89/89, defect 14/15, retest 15/15, 89/89"],
+        ["Repository", "github.com/youssefmohamedabdelhamid/Cypress-SVV-Group2"]]
 table(s, Inches(0.6), Inches(1.45), Inches(7.6), rows, [3.0, 4.6], 16, 0.58)
 text(s, Inches(8.6), Inches(2.4), Inches(4.3), Inches(2.5), ["Thank you!", "Questions?"], 40, True, TEAL, PP_ALIGN.CENTER)
 

@@ -7,5 +7,5 @@ The repository is the whole `Cypress_SVV_Project` folder (a Git repository with 
 | `main` | correct application, full Cypress suite, all documents and evidence |
 | `demo/defect-quantity-boundary` | identical, except the injected off-by-one defect DEF-001 in `QuantityPolicy.java` (for the failure demo) |
 
-The main README is [`../../README.md`](../../README.md). How to publish the repository to GitHub is described in
-[`GitHub_Publishing_Steps.md`](GitHub_Publishing_Steps.md).
+Published at <https://github.com/youssefmohamedabdelhamid/Cypress-SVV-Group2>. The main README is
+[`../../README.md`](../../README.md); clone and push notes are in [`GitHub_Publishing_Steps.md`](GitHub_Publishing_Steps.md).

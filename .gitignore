@@ -31,3 +31,9 @@ Testing/Test_Reports/run1_initial/html-report/videos/
 Testing/Test_Reports/run2_after_initial_fixes/html-report/videos/
 Testing/Test_Reports/run3_defect_branch/html-report/videos/
 tools/__pycache__/
+
+# IntelliJ project files created when the root folder was opened in IntelliJ (machine-specific)
+.idea/
+
+# Misplaced Cypress scaffold generated in the project root (kept locally, see its README)
+_backup_misplaced_cypress_scaffold/
